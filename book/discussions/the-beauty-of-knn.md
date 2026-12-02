@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: The beauty of kNN
 
-1. kNN methods are the real first non-parametric models that we have discussed in this class. Provide contrastive examples of cases where kNN would be preferred over linear models, like linear or logistic regression, *before* results are known. (In other words, it is easy to justify kNN when you have non-linearities in your data, but conceptually when would it be ideal to *start* with kNN approaches?)
-
-2. The core of the kNN approach is the concept of data distances: data points that are closer together are assumed to be more likely to have come from the same underlying distribution. Provide an example where this assumption breaks down (i.e., when distance is not a good measure of similarity).
+1. Compare scaled and unscaled distances using training-side evidence. Explain how a semantically similar text can still be irrelevant to a retrieval question. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Scaling the entire dataset before splitting leaks evaluation information. Repeatedly selecting k on the test set turns that set into validation data. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Use classifier metrics from the preceding lessons; the next chapter formalizes the complete resampling procedure. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Reconsidering the p-value
 
-1. The Wasserstein et al. article argues that p-values are useful in a limited manner for understanding relationships in your data. Evaluate their ATOM approach and consider whether the steps they prescribe negate the need for p-values at all. 
-
-2. Consider the four common poor null hypothesis test statistic practices outlined in the reading and the lecture. Each of these problems relate back to a single common misconception of what the p-value is reporting. What is this misconception?
+1. Report an estimate and interval, describe the testing family and selection procedure, and distinguish exploratory findings from confirmatory evidence. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Selecting the smallest p-value and reporting it as if only one test was planned hides the search. A nonsignificant result does not establish a negligible effect. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Revisit significance language used in earlier models; compare it with explicit Bayesian evidence next. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

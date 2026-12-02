@@ -1,3 +1,2 @@
-jupyter-book
-matplotlib
-numpy
+jupyter-book==1.0.4.post1
+nbclient==0.10.2

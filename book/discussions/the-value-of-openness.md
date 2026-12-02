@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: The value of openness
 
-1. Describe a hypothetical experiment and how each of the three types of reproducibility can break down in that experiment. How does a breakdown in one type of reproducibility lead to impacts in the others?
-
-2. Open science practices are proposed as panacea for problems in reproducibility. Provide an example of how open science practices (as proposed by Sandve et al. 2013) could hurt one or more of the types of reproducibility.
+1. Exchange a reproducibility package with a partner. Record what ran, what differed, and whether the scientific claim survived. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Two analysts can reproduce identical numbers from the same biased sampling procedure. Agreement is a computational check, not independent scientific corroboration. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Carry the claim/evidence distinction from epistemology into a reproducible workflow. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

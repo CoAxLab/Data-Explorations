@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Errors and inferences
 
-1.  The breast cancer screening example at the reading and lecture shows how evidentiary and existential methods can arrive at similar conclusions. Mayo makes the case that the existential, error statistics approach provides a better window towards understanding errors. What does the error statistical approach give you that the Bayesian does not? What does the Bayesian approach provide that the error statistical approach does not? Use the breast cancer study as a guide to answering this question. 
-
-2. How does Mayo's concept of severe hypothesis tests relate to Popper's idea of falsifiabilty? In what ways do they differ?
+1. Write the audit plan before repairing the analysis. For each check, state the failure it can detect and an important failure it cannot. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: An analysis can execute without errors and still answer the wrong question. Agreement between two AI outputs is not an independent verification. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Integrate data architecture, modeling, validation, and uncertainty before communicating a conclusion. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

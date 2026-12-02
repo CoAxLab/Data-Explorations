@@ -5,12 +5,13 @@
 
 #######################################################################################
 # Book settings
-title                       : Data explorations 
-author                      : Roberto Vargas, Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
-copyright                   : "2026"  
+title                       : Data explorations
+author                      : Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
+copyright                   : "2026"
 logo                        : imgs/information.png
 
-# Don't execute.
+# Execution is performed in isolated fresh R kernels by scripts/execute_book.py.
+# Rendering consumes that verified output copy; student exercise cells stay unexecuted.
 execute:
   execute_notebooks         : off
 
@@ -20,7 +21,18 @@ repository:
   path_to_book              : book/
   branch                    : main
 
-# only_build_toc_files        : true
+only_build_toc_files        : true
 launch_buttons:
   colab_url: "https://colab.research.google.com"
   binderhub_url: "https://mybinder.org"
+
+exclude_patterns:
+  - "**/.ipynb_checkpoints"
+  - "**/*.old.ipynb"
+  - "**/*~"
+
+sphinx:
+  config:
+    html_show_sourcelink: true
+    html_static_path: ["_static"]
+    html_css_files: ["course.css"]

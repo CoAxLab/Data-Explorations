@@ -1,0 +1,38 @@
+#######################################################################################
+# A default configuration that will be loaded for all jupyter books
+# See the documentation for help and more options:
+# https://jupyterbook.org/customize/config.html
+
+#######################################################################################
+# Book settings
+title                       : Data explorations
+author                      : Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
+copyright                   : "2026"
+logo                        : imgs/information.png
+
+# Execution is performed in isolated fresh R kernels by scripts/execute_book.py.
+# Rendering consumes that verified output copy; student exercise cells stay unexecuted.
+execute:
+  execute_notebooks         : off
+
+# Information about where the book exists on the web
+repository:
+  url                       : https://github.com/CoAxLab/Data-Explorations
+  path_to_book              : book/
+  branch                    : main
+
+only_build_toc_files        : true
+launch_buttons:
+  colab_url: "https://colab.research.google.com"
+  binderhub_url: "https://mybinder.org"
+
+exclude_patterns:
+  - "**/.ipynb_checkpoints"
+  - "**/*.old.ipynb"
+  - "**/*~"
+
+sphinx:
+  config:
+    html_show_sourcelink: true
+    html_static_path: ["_static"]
+    html_css_files: ["course.css"]

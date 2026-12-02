@@ -1,0 +1,160 @@
+format: jb-book
+root: intro
+
+parts:
+  - caption: Start here
+    chapters:
+    - file: guides/getting-started
+      sections:
+      - file: foundations/r-functions
+      - file: foundations/matrix-refresher
+      - file: foundations/calculus-refresher
+    - file: guides/analysis-workflow
+      sections:
+      - file: notebooks/lexical-data-investigation
+      - file: notebooks/hcp-data-investigation
+    - file: guides/ai-assisted-analysis
+      sections:
+      - file: notebooks/ai-annotation-audit
+      - file: notebooks/modern-model-comparison
+  - caption: Information and Meaning
+    chapters:
+    - file: lectures/quantitative-epistemology
+      sections:
+      - file: notebooks/quantitative-epistemology
+      - file: discussions/quantitative-epistemology
+      - file: exercises/quantitative-epistemology
+    - file: lectures/the-value-of-openness
+      sections:
+      - file: notebooks/the-value-of-openness
+      - file: discussions/the-value-of-openness
+      - file: exercises/the-value-of-openness
+    - file: lectures/what-is-a-theory
+      sections:
+      - file: notebooks/what-is-a-theory
+      - file: discussions/what-is-a-theory
+      - file: exercises/what-is-a-theory
+    - file: lectures/models-as-testable-hypotheses
+      sections:
+      - file: notebooks/models-as-testable-hypotheses
+      - file: discussions/models-as-testable-hypotheses
+      - file: exercises/models-as-testable-hypotheses
+    - file: lectures/data-as-objects-and-architectures
+      sections:
+      - file: notebooks/data-as-objects-and-architectures
+      - file: discussions/data-as-objects-and-architectures
+      - file: exercises/data-as-objects-and-architectures
+    - file: lectures/techniques-for-data-cleansing
+      sections:
+      - file: notebooks/techniques-for-data-cleansing
+      - file: discussions/techniques-for-data-cleansing
+      - file: exercises/techniques-for-data-cleansing
+    - file: lectures/visualization-as-analysis
+      sections:
+      - file: notebooks/visualization-as-analysis
+      - file: discussions/visualization-as-analysis
+      - file: exercises/visualization-as-analysis
+    - file: lectures/visualization-through-human-eyes
+      sections:
+      - file: notebooks/visualization-through-human-eyes
+      - file: discussions/visualization-through-human-eyes
+      - file: exercises/visualization-through-human-eyes
+  - caption: Knowledge
+    chapters:
+    - file: lectures/statistical-learning-theory
+      sections:
+      - file: notebooks/statistical-learning-theory
+      - file: discussions/statistical-learning-theory
+      - file: exercises/statistical-learning-theory
+    - file: lectures/linear-models
+      sections:
+      - file: notebooks/linear-models
+      - file: discussions/linear-models
+      - file: exercises/linear-models
+    - file: lectures/the-ordinary-least-squares-solution
+      sections:
+      - file: notebooks/the-ordinary-least-squares-solution
+      - file: discussions/the-ordinary-least-squares-solution
+      - file: exercises/the-ordinary-least-squares-solution
+    - file: lectures/limits-of-linear-regression
+      sections:
+      - file: notebooks/limits-of-linear-regression
+      - file: discussions/limits-of-linear-regression
+      - file: exercises/limits-of-linear-regression
+    - file: lectures/classifiers
+      sections:
+      - file: notebooks/classifiers
+      - file: discussions/classifiers
+      - file: exercises/classifiers
+    - file: lectures/mixed-effects-models
+      sections:
+      - file: notebooks/mixed-effects-models
+      - file: discussions/mixed-effects-models
+      - file: exercises/mixed-effects-models
+    - file: lectures/the-beauty-of-knn
+      sections:
+      - file: notebooks/the-beauty-of-knn
+      - file: discussions/the-beauty-of-knn
+      - file: exercises/the-beauty-of-knn
+    - file: lectures/cross-validation
+      sections:
+      - file: notebooks/cross-validation
+      - file: discussions/cross-validation
+      - file: exercises/cross-validation
+    - file: lectures/resampling-methods
+      sections:
+      - file: notebooks/resampling-methods
+      - file: discussions/resampling-methods
+      - file: exercises/resampling-methods
+    - file: lectures/mediation-and-moderation
+      sections:
+      - file: notebooks/mediation-and-moderation
+      - file: discussions/mediation-and-moderation
+      - file: exercises/mediation-and-moderation
+    - file: lectures/power-analysis-via-simulations
+      sections:
+      - file: notebooks/power-analysis-via-simulations
+      - file: discussions/power-analysis-via-simulations
+      - file: exercises/power-analysis-via-simulations
+    - file: lectures/selecting-the-best-model
+      sections:
+      - file: notebooks/selecting-the-best-model
+      - file: discussions/selecting-the-best-model
+      - file: exercises/selecting-the-best-model
+    - file: lectures/regularized-regression
+      sections:
+      - file: notebooks/regularized-regression
+      - file: discussions/regularized-regression
+      - file: exercises/regularized-regression
+    - file: lectures/principal-component-methods
+      sections:
+      - file: notebooks/principal-component-methods
+      - file: discussions/principal-component-methods
+      - file: exercises/principal-component-methods
+  - caption: Understanding
+    chapters:
+    - file: lectures/reconsidering-the-p-value
+      sections:
+      - file: notebooks/reconsidering-the-p-value
+      - file: discussions/reconsidering-the-p-value
+      - file: exercises/reconsidering-the-p-value
+    - file: lectures/bayes-factor-accepting-the-null
+      sections:
+      - file: notebooks/bayes-factor-accepting-the-null
+      - file: discussions/bayes-factor-accepting-the-null
+      - file: exercises/bayes-factor-accepting-the-null
+    - file: lectures/errors-and-inferences
+      sections:
+      - file: notebooks/errors-and-inferences
+      - file: discussions/errors-and-inferences
+      - file: exercises/errors-and-inferences
+    - file: lectures/telling-your-data-story
+      sections:
+      - file: notebooks/telling-your-data-story
+      - file: discussions/telling-your-data-story
+      - file: exercises/telling-your-data-story
+    - file: lectures/theories-as-social-constructs
+      sections:
+      - file: notebooks/theories-as-social-constructs
+      - file: discussions/theories-as-social-constructs
+      - file: exercises/theories-as-social-constructs
