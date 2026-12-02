@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: Estimating Bayes factors &#8212; Data explorations</title>
+    <title>Investigation: Bayes factors and competing hypotheses &#8212; Data explorations</title>
   
   
   
@@ -16,41 +16,45 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/course.css?v=d24b1db6" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -60,40 +64,37 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/bayes-factor-accepting-the-null';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Discussion questions" href="../discussions/bayes-factor-accepting-the-null.html" />
-    <link rel="prev" title="Bayes factor" href="../lectures/bayes-factor-accepting-the-null.html" />
+    <link rel="next" title="Discussion: Bayes factors and competing hypotheses" href="../discussions/bayes-factor-accepting-the-null.html" />
+    <link rel="prev" title="Bayes factors and competing hypotheses" href="../lectures/bayes-factor-accepting-the-null.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,7 +102,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,15 +109,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -126,7 +170,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -156,255 +201,226 @@
     
     
     <img src="../_static/information.png" class="logo__image only-light" alt="Data explorations - Home"/>
-    <script>document.write(`<img src="../_static/information.png" class="logo__image only-dark" alt="Data explorations - Home"/>`);</script>
+    <img src="../_static/information.png" class="logo__image only-dark pst-js-only" alt="Data explorations - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../intro.html">
-                    Data explorations
+                    Data Explorations
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/quantitative-epistemology.html">Quantitative epsitemology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="quantitative-epistemology.html">Tutorial: Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/getting-started.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../foundations/r-functions.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../foundations/matrix-refresher.html">Tutorial: Refresher on working with matrices</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../foundations/calculus-refresher.html">Tutorial: Refresher for solving ordinary least squares</a></li>
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/analysis-workflow.html">A shared analysis workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="lexical-data-investigation.html">From lexical records to a qualified prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hcp-data-investigation.html">Brain volumes, Flanker performance, and limits of interpretation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/ai-assisted-analysis.html">AI-assisted analysis: specify, inspect, verify</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ai-annotation-audit.html">Auditing AI-assisted annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modern-model-comparison.html">Comparing a baseline and a tree ensemble</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/quantitative-epistemology.html">Quantitative epistemology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="quantitative-epistemology.html">Investigation: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/quantitative-epistemology.html">Exercise: Whose average reaction time?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-value-of-openness.html">The value of openness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-value-of-openness.html">Tutorial: Repositories and version control</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/01_the-value-of-openness.html">Exercise 1: Github &amp; Jupyter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="the-value-of-openness.html">Investigation: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-value-of-openness.html">Exercise: Reproduce a result from an incomplete handoff</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/what-is-a-theory.html">What is a theory?</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion questions</a></li>
-
+<li class="toctree-l2"><a class="reference internal" href="what-is-a-theory.html">Investigation: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/what-is-a-theory.html">Exercise: Design a test that separates two explanations</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/models-as-testable-hypotheses.html">Models as testable hypotheses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="models-as-testable-hypotheses.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/02_models-as-testable-hypotheses.html">Exercise 2: Coding Habits &amp; Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-as-testable-hypotheses.html">Investigation: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/models-as-testable-hypotheses.html">Exercise: Can you recover the effect you built?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/data-as-objects-and-architectures.html">Data as objects and architectures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="data-as-objects-and-architectures.html">Tutorial: Data as Objects and Tidy Data</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise 3: Data objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-as-objects-and-architectures.html">Investigation: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise: Repair a join before it changes your science</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/techniques-for-data-cleansing.html">Techniques for data cleansing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="techniques-for-data-cleansing.html">Tutorial: Data Cleansing and the Tidyverse</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise 4: Data cleansing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/techniques-for-data-cleansing.html">Data quality and cleaning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="techniques-for-data-cleansing.html">Investigation: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise: Build an exclusion ledger you can defend</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-as-analysis.html">Visualization as analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="visualization-as-analysis.html">Tutorial: Basics of plotting</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise 5: Using ggplot</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="visualization-as-analysis.html">Investigation: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise: Find the pattern a mean hides</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-through-human-eyes.html">Visualization through human eyes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="visualization-through-human-eyes.html">Tutorial: More advanced plotting</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise 6: More plotting options</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="visualization-through-human-eyes.html">Investigation: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise: Redesign a figure for a reader’s task</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Knowledge</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/statistical-learning-theory.html">The bias-variance tradeoff</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion questions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/statistical-learning-theory.html">Statistical learning and the bias–variance tradeoff</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="statistical-learning-theory.html">Investigation: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/statistical-learning-theory.html">Exercise: Measure bias and variance at a fixed input</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/linear-models.html">Linear models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="linear-models.html">Tutorial: Refresher on working with matrices</a></li>
-
-
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise 7:  Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-models.html">Investigation: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise: Translate coefficients back into scientific units</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-ordinary-least-squares-solution.html">The ordinary least squares solution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-ordinary-least-squares-solution.html">Tutorial: Refresher for solving oridinary least squares</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise 8:  Linear models, continued</a></li>
+<li class="toctree-l2"><a class="reference internal" href="the-ordinary-least-squares-solution.html">Investigation: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise: When the normal equations stop being invertible</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/limits-of-linear-regression.html">Limits and variations of linear regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="limits-of-linear-regression.html">Tutorial: More on linear models</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="limits-of-linear-regression.html">Investigation: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/limits-of-linear-regression.html">Exercise: A residual plot chooses the next question</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/classifiers.html">Classifiers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="classifiers.html">Tutorial: Basics classifiers</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise 9: Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classifiers.html">Investigation: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise: Choose a threshold under unequal error costs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mixed-effects-models.html">Mixed effects models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="mixed-effects-models.html">Tutorial: Running linear mixed effects models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise 10: Mixed effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixed-effects-models.html">Investigation: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise: Separate participant and item variation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-beauty-of-knn.html">The beauty of kNN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-beauty-of-knn.html">Tutorial: Running kNN models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise 11: The beauty of kNN</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="the-beauty-of-knn.html">Investigation: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise: Can changing units change your neighbors?</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/cross-validation.html">Cross validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="cross-validation.html">Tutorial: Implementing cross validation</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise 12: Cross validation</a></li>
-
-
-
-
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/cross-validation.html">Cross-validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cross-validation.html">Investigation: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise: New trials or new people?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/resampling-methods.html">Resampling methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="resampling-methods.html">Tutorial: Boostrap and permutation tests</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise 13:  Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resampling-methods.html">Investigation: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise: Resample people, not their repeated measurements</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mediation-and-moderation.html">Mediation and moderation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="mediation-and-moderation.html">Tutorial: Running mediation and moderation models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise 14: Mediation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mediation-and-moderation.html">Investigation: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise: An indirect effect with and without hidden confounding</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/power-analysis-via-simulations.html">Power analysis via simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="power-analysis-via-simulations.html">Tutorial: Running basic power analyses</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise 15: Power analyses</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/power-analysis-via-simulations.html">Study design and power via simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="power-analysis-via-simulations.html">Investigation: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise: Buy more participants or more trials?</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/selecting-the-best-model.html">Selecting the best model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="selecting-the-best-model.html">Tutorial: Model selection</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise 16: Model selection</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/selecting-the-best-model.html">Selecting a model for a purpose</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="selecting-the-best-model.html">Investigation: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise: How optimistic is the winning model?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/regularized-regression.html">Regularized regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="regularized-regression.html">Tutorial: Basic ridge and LASSO models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise 17: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regularized-regression.html">Investigation: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise: Prediction stability versus feature stability</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/principal-component-methods.html">Principal component methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="principal-component-methods.html">Tutorial: Basic PCA approaches</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise 18: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="principal-component-methods.html">Investigation: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise: The low-variance direction carries the answer</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Understanding</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/reconsidering-the-p-value.html">Reconsidering the p-value</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reconsidering-the-p-value.html">Investigation: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/reconsidering-the-p-value.html">Exercise: One null experiment becomes twenty opportunities</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../lectures/bayes-factor-accepting-the-null.html">Bayes factor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Tutorial: Estimating Bayes factors</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion questions</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../lectures/bayes-factor-accepting-the-null.html">Bayes factors and competing hypotheses</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Investigation: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/bayes-factor-accepting-the-null.html">Exercise: Evidence for which alternative?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/errors-and-inferences.html">Errors and inferences</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors-and-inferences.html">Investigation: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/errors-and-inferences.html">Exercise: Audit a fabricated AI coding system</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/telling-your-data-story.html">Telling your data story</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telling-your-data-story.html">Investigation: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/telling-your-data-story.html">Exercise: Turn an analysis into a claim a reader can check</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/theories-as-social-constructs.html">Theories as social constructs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theories-as-social-constructs.html">Investigation: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/theories-as-social-constructs.html">Exercise: Two laboratories, one disputed generalization</a></li>
 </ul>
 </details></li>
 </ul>
@@ -415,9 +431,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -448,55 +469,6 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
-
-
-
-
-
-<div class="dropdown dropdown-launch-buttons">
-  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
-    <i class="fas fa-rocket"></i>
-  </button>
-  <ul class="dropdown-menu">
-      
-      
-      
-      <li><a href="https://mybinder.org/v2/gh/CoAxLab/Data-Explorations/main?urlpath=tree/book/notebooks/bayes-factor-accepting-the-null.ipynb" target="_blank"
-   class="btn btn-sm dropdown-item"
-   title="Launch on Binder"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  
-    <img alt="Binder logo" src="../_static/images/logo_binder.svg">
-  </span>
-<span class="btn__text-container">Binder</span>
-</a>
-</li>
-      
-      
-      
-      
-      <li><a href="https://colab.research.google.com/github/CoAxLab/Data-Explorations/blob/main/book/notebooks/bayes-factor-accepting-the-null.ipynb" target="_blank"
-   class="btn btn-sm dropdown-item"
-   title="Launch on Colab"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  
-    <img alt="Colab logo" src="../_static/images/logo_colab.png">
-  </span>
-<span class="btn__text-container">Colab</span>
-</a>
-</li>
-      
-  </ul>
-</div>
-
 
 
 
@@ -549,7 +521,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -563,25 +535,17 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -594,7 +558,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Tutorial: Estimating Bayes factors</h1>
+    <h1>Investigation: Bayes factors and competing hypotheses</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -603,16 +567,12 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Tutorial: Estimating Bayes factors</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals:</a></li>
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-transparent-analytic-example">A transparent analytic example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretation">Interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-verify">Interpret and verify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-bayes-factor">What is a Bayes factor?</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-bayes-factor-with-a-simple-example">Implementing the Bayes factor with a simple example</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-bayes-factor-for-comparison-of-candidate-mixed-effect-models">Calculating the Bayes Factor for comparison of candidate mixed effect models</a></li>
-</ul>
-
             </nav>
         </div>
     </div>
@@ -623,431 +583,125 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="tutorial-estimating-bayes-factors">
-<h1>Tutorial: Estimating Bayes factors<a class="headerlink" href="#tutorial-estimating-bayes-factors" title="Link to this heading">#</a></h1>
-<blockquote>
-<div><p>“I have approximate answers and possible beliefs and different degrees of uncertainty about different things, but I am not absolutely sure of anything […]” - Richard Feynman</p>
-</div></blockquote>
-<p>This lab introduces the Bayes factor and its implementation in R.</p>
-<section id="goals">
-<h2>Goals:<a class="headerlink" href="#goals" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Learn how to use the <a class="reference external" href="https://cran.r-project.org/web/packages/BayesFactor/BayesFactor.pdf">BayesFactor</a> library</p></li>
-<li><p>Learn how to quantify the amount of evidence for alternative hypotheses (instead of fully supporting or fully rejecting them altogether)</p></li>
-</ul>
-<p>This lab draws on <a class="reference external" href="https://richarddmorey.github.io/BayesFactor/#help">Richard Morey’s introduction</a> to the BayesFactor library.</p>
-</section>
-</section>
-<hr class="docutils" />
-<section class="tex2jax_ignore mathjax_ignore" id="what-is-a-bayes-factor">
-<h1>What is a Bayes factor?<a class="headerlink" href="#what-is-a-bayes-factor" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p>The Bayes factor is the analytical response to the question: What is the strength of the evidence for my model, given a competing hypothesis? If you’re interested in the <em>relative</em> weight of evidence for competing hypotheses, then the Bayes Factor is for you.</p></li>
-<li><p>The Bayes factor is a ratio of the evidence for one model over another. It can be expressed as the relative likelihood of the data given a set of hypotheses:</p></li>
-</ul>
-<div class="math notranslate nohighlight">
-\[BF = \frac{P(D|H_1)}{P(D|H_0)}\]</div>
-<ul class="simple">
-<li><p>Similar to the Bayesian Information Criterion (BIC), the Bayes factor penalizes model complexity.</p></li>
-</ul>
-<p>Look <a class="reference external" href="http://statmath.wu.ac.at/research/talks/resources/talkheld.pdf">here</a> and <a class="reference external" href="https://link.springer.com/article/10.3758/s13423-017-1262-3">here</a> for a more in-depth treatment.</p>
-</section>
-<hr class="docutils" />
-<section class="tex2jax_ignore mathjax_ignore" id="implementing-the-bayes-factor-with-a-simple-example">
-<h1>Implementing the Bayes factor with a simple example<a class="headerlink" href="#implementing-the-bayes-factor-with-a-simple-example" title="Link to this heading">#</a></h1>
-<p>First, install and load the <code class="docutils literal notranslate"><span class="pre">BayesFactor</span></code> library. Also load <code class="docutils literal notranslate"><span class="pre">tidyverse</span></code> for some data manipulation.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="investigation-bayes-factors-and-competing-hypotheses">
+<h1>Investigation: Bayes factors and competing hypotheses<a class="headerlink" href="#investigation-bayes-factors-and-competing-hypotheses" title="Link to this heading">#</a></h1>
+<p>A Bayes factor compares marginal likelihoods under specified models and parameter priors. Posterior model odds additionally require prior model odds. Evidence for a point null is different from demonstrating practical equivalence.</p>
+<p><strong>Question.</strong> Compute an analytic Bayes factor for a normal mean with known sampling standard error and vary the proper alternative-prior scale.</p>
+<p><strong>Before running:</strong> write the result you expect and what would challenge it. Data are simulated unless explicitly identified otherwise.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;BayesFactor&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">#install </span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Installing package into ‘/usr/local/lib/R/site-library’
-(as ‘lib’ is unspecified)
-
-also installing the dependencies ‘elliptic’, ‘contfrac’, ‘deSolve’, ‘coda’, ‘pbapply’, ‘mvtnorm’, ‘gtools’, ‘MatrixModels’, ‘hypergeo’, ‘RcppEigen’
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Open this notebook from book/notebooks (or book/exercises).</span>
+<span class="n">course_path</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="s">"../R/course.R"</span><span class="p">))</span><span class="w"> </span><span class="s">"../R/course.R"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"book/R/course.R"</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="n">course_path</span><span class="p">))</span>
+<span class="nf">source</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">432</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
+<section id="a-transparent-analytic-example">
+<h2>A transparent analytic example<a class="headerlink" href="#a-transparent-analytic-example" title="Link to this heading">#</a></h2>
+<p>Assume an estimate has a normal sampling distribution with known standard error. H0 fixes the mean at zero; H1 assigns a proper Normal(0, prior_sd²) prior to the mean. Integrating over this prior gives a Normal(0, se² + prior_sd²) marginal distribution for the estimate. This simplified example is not a replacement for unknown-variance paired-data models.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">BayesFactor</span><span class="p">)</span>
-<span class="nf">library</span><span class="p">(</span><span class="n">tidyverse</span><span class="p">)</span><span class="w"> </span><span class="c1"># also import tidyverse for data manipulation</span>
-<span class="c1"># there are functions to calculate BF for many different tests, including correlations, linear regresssion, and t-tests - uncomment below to see them all</span>
-<span class="c1"># lsf.str(&quot;package:BayesFactor&quot;) # outputs a list of all of the functions in the package</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loading required package: coda
-
-Loading required package: Matrix
-
-************
-Welcome to BayesFactor 0.9.12-4.2. If you have questions, please contact Richard Morey (richarddmorey@gmail.com).
-
-Type BFManual() to open the manual.
-************
-</pre></div>
-</div>
-</div>
-</div>
-<p>Let’s start with a simple example. We’ll use the <code class="docutils literal notranslate"><span class="pre">sleep</span></code> dataset included in R to calculate the evidence for the null hypothesis that there is no effect of sleep deprivation on reaction time. As a reminder, here’s what the <code class="docutils literal notranslate"><span class="pre">sleep</span></code> dataset looks like.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">sleep</span>
-<span class="o">?</span><span class="n">sleep</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">estimate</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">.</span><span class="m">3</span>
+<span class="n">se</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">.</span><span class="m">15</span>
+<span class="n">prior_sd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">.</span><span class="m">1</span><span class="p">,</span><span class="n">.</span><span class="m">3</span><span class="p">,</span><span class="m">1</span><span class="p">,</span><span class="m">3</span><span class="p">)</span>
+<span class="n">bf10</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">normal_mean_bf</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span><span class="n">se</span><span class="p">,</span><span class="n">prior_sd</span><span class="p">)</span>
+<span class="n">prior_odds</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span>
+<span class="n">posterior_odds</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">bf10</span><span class="o">*</span><span class="n">prior_odds</span>
+<span class="n">results</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">prior_sd</span><span class="o">=</span><span class="n">prior_sd</span><span class="p">,</span><span class="n">BF10</span><span class="o">=</span><span class="n">bf10</span><span class="p">,</span><span class="n">BF01</span><span class="o">=</span><span class="m">1</span><span class="o">/</span><span class="n">bf10</span><span class="p">,</span><span class="n">posterior_probability_H1</span><span class="o">=</span><span class="n">posterior_odds</span><span class="o">/</span><span class="p">(</span><span class="m">1</span><span class="o">+</span><span class="n">posterior_odds</span><span class="p">))</span>
+<span class="n">results</span>
+<span class="nf">plot</span><span class="p">(</span><span class="n">prior_sd</span><span class="p">,</span><span class="n">bf10</span><span class="p">,</span><span class="n">type</span><span class="o">=</span><span class="s">"b"</span><span class="p">,</span><span class="n">log</span><span class="o">=</span><span class="s">"x"</span><span class="p">,</span><span class="n">xlab</span><span class="o">=</span><span class="s">"Alternative prior SD"</span><span class="p">,</span><span class="n">ylab</span><span class="o">=</span><span class="s">"BF10"</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="n">lty</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 20 × 3</caption>
+<caption>A data.frame: 4 × 4</caption>
 <thead>
-	<tr><th scope=col>extra</th><th scope=col>group</th><th scope=col>ID</th></tr>
-	<tr><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;fct&gt;</th><th scope=col>&lt;fct&gt;</th></tr>
+	<tr><th scope=col>prior_sd</th><th scope=col>BF10</th><th scope=col>BF01</th><th scope=col>posterior_probability_H1</th></tr>
+	<tr><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-	<tr><td> 0.7</td><td>1</td><td>1 </td></tr>
-	<tr><td>-1.6</td><td>1</td><td>2 </td></tr>
-	<tr><td>-0.2</td><td>1</td><td>3 </td></tr>
-	<tr><td>-1.2</td><td>1</td><td>4 </td></tr>
-	<tr><td>-0.1</td><td>1</td><td>5 </td></tr>
-	<tr><td> 3.4</td><td>1</td><td>6 </td></tr>
-	<tr><td> 3.7</td><td>1</td><td>7 </td></tr>
-	<tr><td> 0.8</td><td>1</td><td>8 </td></tr>
-	<tr><td> 0.0</td><td>1</td><td>9 </td></tr>
-	<tr><td> 2.0</td><td>1</td><td>10</td></tr>
-	<tr><td> 1.9</td><td>2</td><td>1 </td></tr>
-	<tr><td> 0.8</td><td>2</td><td>2 </td></tr>
-	<tr><td> 1.1</td><td>2</td><td>3 </td></tr>
-	<tr><td> 0.1</td><td>2</td><td>4 </td></tr>
-	<tr><td>-0.1</td><td>2</td><td>5 </td></tr>
-	<tr><td> 4.4</td><td>2</td><td>6 </td></tr>
-	<tr><td> 5.5</td><td>2</td><td>7 </td></tr>
-	<tr><td> 1.6</td><td>2</td><td>8 </td></tr>
-	<tr><td> 4.6</td><td>2</td><td>9 </td></tr>
-	<tr><td> 3.4</td><td>2</td><td>10</td></tr>
+	<tr><td>0.1</td><td>1.5395994</td><td>0.6495196</td><td>0.6062371</td></tr>
+	<tr><td>0.3</td><td>2.2150634</td><td>0.4514543</td><td>0.6889641</td></tr>
+	<tr><td>1.0</td><td>1.0489031</td><td>0.9533769</td><td>0.5119340</td></tr>
+	<tr><td>3.0</td><td>0.3671561</td><td>2.7236373</td><td>0.2685546</td></tr>
 </tbody>
 </table>
-</div></div>
-</div>
-<p>This is a within-subjects dataset measuring the impact of acertain drug on sleep. <code class="docutils literal notranslate"><span class="pre">extra</span></code> is the change in amount of sleep (in hours), <code class="docutils literal notranslate"><span class="pre">group</span></code> is whether they received the treatment, and <code class="docutils literal notranslate"><span class="pre">ID</span></code> is the participant identifier.</p>
-<p>Let’s try running a traditional t-test on this, before we get into Bayes Factors.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">## Compute difference scores</span>
-<span class="c1"># ?spread</span>
-<span class="n">sleep</span><span class="o">$</span><span class="n">group</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">rep</span><span class="p">(</span><span class="s">&quot;group1&quot;</span><span class="p">,</span><span class="m">10</span><span class="p">),</span><span class="nf">rep</span><span class="p">(</span><span class="s">&quot;group2&quot;</span><span class="p">,</span><span class="m">10</span><span class="p">)))</span><span class="w"> </span><span class="c1"># resetting the group values to avoid having integers as column names</span>
-<span class="n">sleep_wd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">sleep</span><span class="w"> </span><span class="o">%&gt;%</span>
-<span class="w">  </span><span class="nf">spread</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">group</span><span class="p">,</span><span class="n">value</span><span class="o">=</span><span class="n">extra</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="c1"># wide format - all measurements for one participant are in same row</span>
-<span class="w">  </span><span class="nf">mutate</span><span class="p">(</span><span class="n">diffScores</span><span class="o">=</span><span class="w"> </span><span class="n">group1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">group2</span><span class="p">)</span><span class="w"> </span><span class="c1"># in case you want to look at the differences. </span>
-<span class="nf">head</span><span class="p">(</span><span class="n">sleep_wd</span><span class="p">)</span>
-
-<span class="c1">## Traditional paired t-test</span>
-<span class="nf">t.test</span><span class="p">(</span><span class="n">sleep_wd</span><span class="o">$</span><span class="n">group1</span><span class="p">,</span><span class="n">sleep_wd</span><span class="o">$</span><span class="n">group2</span><span class="p">,</span><span class="n">paired</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 6 × 4</caption>
-<thead>
-	<tr><th></th><th scope=col>ID</th><th scope=col>group1</th><th scope=col>group2</th><th scope=col>diffScores</th></tr>
-	<tr><th></th><th scope=col>&lt;fct&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
-</thead>
-<tbody>
-	<tr><th scope=row>1</th><td>1</td><td> 0.7</td><td> 1.9</td><td>-1.2</td></tr>
-	<tr><th scope=row>2</th><td>2</td><td>-1.6</td><td> 0.8</td><td>-2.4</td></tr>
-	<tr><th scope=row>3</th><td>3</td><td>-0.2</td><td> 1.1</td><td>-1.3</td></tr>
-	<tr><th scope=row>4</th><td>4</td><td>-1.2</td><td> 0.1</td><td>-1.3</td></tr>
-	<tr><th scope=row>5</th><td>5</td><td>-0.1</td><td>-0.1</td><td> 0.0</td></tr>
-	<tr><th scope=row>6</th><td>6</td><td> 3.4</td><td> 4.4</td><td>-1.0</td></tr>
-</tbody>
-</table>
-</div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>	Paired t-test
-
-data:  sleep_wd$group1 and sleep_wd$group2
-t = -4.0621, df = 9, p-value = 0.002833
-alternative hypothesis: true difference in means is not equal to 0
-95 percent confidence interval:
- -2.4598858 -0.7001142
-sample estimates:
-mean of the differences 
-                  -1.58 
-</pre></div>
-</div>
-</div>
-</div>
-<p>In the test above, the difference scores are found to be significantly different from 0 (<span class="math notranslate nohighlight">\(t=-4.06\)</span>, <span class="math notranslate nohighlight">\(p&lt;0.005\)</span> ), with group 1 values being smaller than group 2 values. Now let’s look at Bayes factors for this same example.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># ?ttestBF</span>
-<span class="n">bf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ttestBF</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sleep_wd</span><span class="o">$</span><span class="n">group1</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">sleep_wd</span><span class="o">$</span><span class="n">group2</span><span class="p">,</span><span class="w"> </span><span class="n">paired</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span><span class="c1"># this is the BF object</span>
-<span class="n">bf</span><span class="w"> </span><span class="c1"># the relative evidence for the alternative hypothesis (nonzero difference between conditions)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Alt., r=0.707 : 17.25888 ±0%
-
-Against denominator:
-  Null, mu = 0 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>Note the denominator specification in the output! Make sure to interpret these correctly. Here, the denominator is the null hypothesis, so this is the relative evidence for the alternative hypothesis, that the difference in sleep gotten between conditions is non-zero.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="m">1</span><span class="o">/</span><span class="n">bf</span><span class="w"> </span><span class="c1">#the relative evidence for the null hypothesis (no difference between conditions)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Null, mu=0 : 0.05794119 ±0%
-
-Against denominator:
-  Alternative, r = 0.707106781186548, mu =/= 0 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>As you can see, the evidence for the alternative (17.25) is much higher than for the null (0.06).</p>
-<p>Now let’s test a directional hypothesis: Instead of determining <em>Is <span class="math notranslate nohighlight">\(x\)</span> different from <span class="math notranslate nohighlight">\(y\)</span>?</em>, we’ll ask more specifically <em>Is <span class="math notranslate nohighlight">\(x\)</span> <strong>less than</strong> <span class="math notranslate nohighlight">\(y\)</span>?</em>. To do this, set the <code class="docutils literal notranslate"><span class="pre">nullInterval</span></code> argument to the range of interest. Here, we will compute the weight of evidence for the alternative hypothesis that the difference in the amount of sleep gotten between conditions will be negative, so the range is from <code class="docutils literal notranslate"><span class="pre">-Inf</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#we can also test a directional hypothesis  </span>
-<span class="n">bfInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ttestBF</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sleep_wd</span><span class="o">$</span><span class="n">diffScores</span><span class="p">,</span><span class="w"> </span><span class="n">nullInterval</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="o">-</span><span class="kc">Inf</span><span class="p">,</span><span class="m">0</span><span class="p">))</span><span class="w"> </span><span class="c1">#here we test the hypothesis that the difference is less than 0</span>
-<span class="n">bfInterval</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Alt., r=0.707 -Inf&lt;d&lt;0    : 34.41694  ±0%
-[2] Alt., r=0.707 !(-Inf&lt;d&lt;0) : 0.1008246 ±0.06%
-
-Against denominator:
-  Null, mu = 0 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>Here you can see the evidence for both possible situations evalauated against the null as the denominator. Line 1 shows the evidence that the difference between conditions is negative, and line 2 shows the evidence tha the difference between conditions is  non-negative (positive). You can see that the evidence is more strongly in favor of a negative difference (34.42) than a positive difference (0.10).</p>
-<p>Now, what if you were interested in directly comparing the evidence for a negative difference with the evidence for a positive difference? You can directly manipulate the Bayes Factor object to achieve this. Since both of these evidence ratios have the same denominator, we can directly compare these results like this:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">bfNegative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bfInterval</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bfInterval</span><span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="w"> </span><span class="c1">#here we compare the evidence for a negative difference against the evidence for a positive one</span>
-
-<span class="n">bfNegative</span>
-<span class="c1">#note the denominator specification</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Alt., r=0.707 -Inf&lt;d&lt;0 : 341.3547 ±0.06%
-
-Against denominator:
-  Alternative, r = 0.707106781186548, mu =/= 0 !(-Inf&lt;d&lt;0) 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>And like before, we can take the inverse of this ratio to find the evidence for a positive difference against the evidence for a negative one:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">bfPositive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bfNegative</span><span class="w"> </span><span class="c1">#as you might expect, the evidence for a positive difference is miniscule </span>
-<span class="n">bfPositive</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Alt., r=0.707 !(-Inf&lt;d&lt;0) : 0.002929504 ±0.06%
-
-Against denominator:
-  Alternative, r = 0.707106781186548, mu =/= 0 -Inf&lt;d&lt;0 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>Now we’ve conducted Bayes factor analyses for three different alternative hypotheses: that the difference scores are non-zero, that the difference scores are negative, and that the difference scores are positive. You can use the <code class="docutils literal notranslate"><span class="pre">plot</span></code> function in the <code class="docutils literal notranslate"><span class="pre">BayesFactor</span></code> package to visually evaluate the difference in the relative evidence for each of these hypotheses.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">allbf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="n">bfInterval</span><span class="p">)</span>
-
-<span class="n">allbf</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] Alt., r=0.707             : 17.25888  ±0%
-[2] Alt., r=0.707 -Inf&lt;d&lt;0    : 34.41694  ±0%
-[3] Alt., r=0.707 !(-Inf&lt;d&lt;0) : 0.1008246 ±0.06%
-
-Against denominator:
-  Null, mu = 0 
----
-Bayes factor type: BFoneSample, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">plot</span><span class="p">(</span><span class="n">allbf</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<a class="reference internal image-reference" href="../_images/e8762a71a2098129223ec0a26c0def6b2dbc94c0d5c88d5c205e9e4fdede02d5.png"><img alt="../_images/e8762a71a2098129223ec0a26c0def6b2dbc94c0d5c88d5c205e9e4fdede02d5.png" src="../_images/e8762a71a2098129223ec0a26c0def6b2dbc94c0d5c88d5c205e9e4fdede02d5.png" style="width: 420px; height: 420px;" />
+</div><a class="reference internal image-reference" href="../_images/a5218782645cd7fc83268ac498f59bb642d0e4b4e0e61da155a9cdc6941c5134.png"><img alt="../_images/a5218782645cd7fc83268ac498f59bb642d0e4b4e0e61da155a9cdc6941c5134.png" src="../_images/a5218782645cd7fc83268ac498f59bb642d0e4b4e0e61da155a9cdc6941c5134.png" style="width: 420px; height: 300px;" />
 </a>
 </div>
 </div>
-<p>Ahhhh… so lovely :)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cross-check the analytic marginal likelihood with numerical integration.</span>
+<span class="n">prior</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">.</span><span class="m">3</span>
+<span class="n">marginal</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="nf">dnorm</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span><span class="n">theta</span><span class="p">,</span><span class="n">se</span><span class="p">)</span><span class="o">*</span><span class="nf">dnorm</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span><span class="m">0</span><span class="p">,</span><span class="n">prior</span><span class="p">),</span><span class="o">-</span><span class="kc">Inf</span><span class="p">,</span><span class="kc">Inf</span><span class="p">)</span><span class="o">$</span><span class="n">value</span>
+<span class="n">numerical_bf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">marginal</span><span class="o">/</span><span class="nf">dnorm</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span><span class="m">0</span><span class="p">,</span><span class="n">se</span><span class="p">)</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="n">numerical_bf</span><span class="o">-</span><span class="nf">normal_mean_bf</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span><span class="n">se</span><span class="p">,</span><span class="n">prior</span><span class="p">))</span><span class="o">&lt;</span><span class="m">1e-7</span><span class="p">)</span>
+<span class="n">numerical_bf</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">2.21506343914211</div></div>
+</div>
 </section>
-<hr class="docutils" />
-<section class="tex2jax_ignore mathjax_ignore" id="calculating-the-bayes-factor-for-comparison-of-candidate-mixed-effect-models">
-<h1>Calculating the Bayes Factor for comparison of candidate mixed effect models<a class="headerlink" href="#calculating-the-bayes-factor-for-comparison-of-candidate-mixed-effect-models" title="Link to this heading">#</a></h1>
-<p>Now let’s see how to apply this to hierarchical linear regression, using the <code class="docutils literal notranslate"><span class="pre">ToothGrowth</span></code> data set. The dependent variable is <code class="docutils literal notranslate"><span class="pre">len</span></code>, the length of the tooth, and the independent variables are <code class="docutils literal notranslate"><span class="pre">supp</span></code>, the type of supplement they took (Vitamin C or Orange Juice), and <code class="docutils literal notranslate"><span class="pre">dose</span></code>, the amount of supplement they took.</p>
+<section id="interpretation">
+<h2>Interpretation<a class="headerlink" href="#interpretation" title="Link to this heading">#</a></h2>
+<p>BF10 is a relative predictive density under these models; it is not itself a model probability. Changing prior model odds changes posterior odds, while changing the parameter prior can change the BF. Report prior sensitivity and inconclusive evidence. A flat prior on a finite range still has a scale; an improper flat prior generally does not define an ordinary marginal likelihood.</p>
+<p>If using the historical R sleep example independently, it compares two soporific drug conditions within participants; it is not the sleepstudy deprivation/RT dataset. Fixed-effect ToothGrowth comparisons are not mixed models merely because several predictors appear.</p>
+</section>
+<section id="interpret-and-verify">
+<h2>Interpret and verify<a class="headerlink" href="#interpret-and-verify" title="Link to this heading">#</a></h2>
+<p>Plot prior sensitivity and identify when evidence is inconclusive. Separate BF10, BF01, and posterior model probability.</p>
+<p><strong>Failure to consider:</strong> A uniform prior does not make parameter priors irrelevant. Its range affects the marginal likelihood; improper priors generally do not define ordinary Bayes factors.</p>
+<p>Report the target, the numerical result with its units, the relevant uncertainty, and one limitation. Distinguish what is established by the simulation from what would require real data.</p>
+<p><strong>AI audit:</strong> critique the saved faulty claim in the companion exercise before using any live assistant. If you use AI, record the relevant suggestion, your independent check, and the final decision.</p>
+<p>Contrast tail probabilities with model-relative evidence, then evaluate how either approach can miss errors.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">data</span><span class="p">(</span><span class="n">ToothGrowth</span><span class="p">)</span>
-<span class="nf">head</span><span class="p">(</span><span class="n">ToothGrowth</span><span class="p">)</span>
-<span class="c1"># ?ToothGrowth</span>
-
-<span class="c1"># model log10 of dose instead of dose directly</span>
-<span class="n">ToothGrowth</span><span class="o">$</span><span class="n">dose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log10</span><span class="p">(</span><span class="n">ToothGrowth</span><span class="o">$</span><span class="n">dose</span><span class="p">)</span>
-
-<span class="c1"># Classic analysis for comparison</span>
-<span class="n">lmToothGrowth</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">supp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dose</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">supp</span><span class="o">:</span><span class="n">dose</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">ToothGrowth</span><span class="p">)</span>
-<span class="nf">summary</span><span class="p">(</span><span class="n">lmToothGrowth</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">sessionInfo</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 6 × 3</caption>
-<thead>
-	<tr><th></th><th scope=col>len</th><th scope=col>supp</th><th scope=col>dose</th></tr>
-	<tr><th></th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;fct&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
-</thead>
-<tbody>
-	<tr><th scope=row>1</th><td> 4.2</td><td>VC</td><td>0.5</td></tr>
-	<tr><th scope=row>2</th><td>11.5</td><td>VC</td><td>0.5</td></tr>
-	<tr><th scope=row>3</th><td> 7.3</td><td>VC</td><td>0.5</td></tr>
-	<tr><th scope=row>4</th><td> 5.8</td><td>VC</td><td>0.5</td></tr>
-	<tr><th scope=row>5</th><td> 6.4</td><td>VC</td><td>0.5</td></tr>
-	<tr><th scope=row>6</th><td>10.0</td><td>VC</td><td>0.5</td></tr>
-</tbody>
-</table>
-</div><div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Call:
-lm(formula = len ~ supp + dose + supp:dose, data = ToothGrowth)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R version 4.2.1 (2022-06-23)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS 15.7.7
 
-Residuals:
-    Min      1Q  Median      3Q     Max 
--7.5433 -2.4921 -0.5033  2.7117  7.8567 
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRblas.0.dylib
+LAPACK: /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRlapack.dylib
 
-Coefficients:
-            Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  20.6633     0.6791  30.425  &lt; 2e-16 ***
-suppVC       -3.7000     0.9605  -3.852 0.000303 ***
-dose         21.3102     2.7631   7.712  2.3e-10 ***
-suppVC:dose   8.8529     3.9076   2.266 0.027366 *  
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
 
-Residual standard error: 3.72 on 56 degrees of freedom
-Multiple R-squared:  0.7755,	Adjusted R-squared:  0.7635 
-F-statistic:  64.5 on 3 and 56 DF,  p-value: &lt; 2.2e-16
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] fansi_1.0.3         crayon_1.5.1        digest_0.6.29      
+ [4] utf8_1.2.2          IRdisplay_1.1       repr_1.1.4         
+ [7] lifecycle_1.0.1     jsonlite_1.8.0      evaluate_0.15      
+[10] pillar_1.8.0        rlang_1.0.6         cli_3.3.0          
+[13] uuid_1.1-0          vctrs_0.4.1         IRkernel_1.3.0.9000
+[16] tools_4.2.1         glue_1.6.2          fastmap_1.1.0      
+[19] compiler_4.2.1      base64enc_0.1-3     pbdZMQ_0.3-7       
+[22] htmltools_0.5.3    
 </pre></div>
 </div>
 </div>
 </div>
-<p>The classic analysis shows low p-values for the effects of supplement type and dose on tooth growth with an interaction effect. We can use the <code class="docutils literal notranslate"><span class="pre">lmBF</span></code> function to calculate the Bayes factors for all potential models of interest against a null intercept-only model.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">full</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lmBF</span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">supp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dose</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">supp</span><span class="o">:</span><span class="n">dose</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">ToothGrowth</span><span class="p">)</span><span class="w"> </span><span class="c1">#all predictors + interaction</span>
-<span class="n">noInteraction</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lmBF</span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">supp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dose</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">ToothGrowth</span><span class="p">)</span><span class="w"> </span><span class="c1">#no interaction</span>
-<span class="n">onlyDose</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lmBF</span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">dose</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">ToothGrowth</span><span class="p">)</span><span class="w"> </span><span class="c1">#only dose</span>
-<span class="n">onlySupp</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lmBF</span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">supp</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">ToothGrowth</span><span class="p">)</span><span class="w"> </span><span class="c1">#only supplementation</span>
-
-<span class="n">allBFs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">full</span><span class="p">,</span><span class="w"> </span><span class="n">noInteraction</span><span class="p">,</span><span class="w"> </span><span class="n">onlyDose</span><span class="p">,</span><span class="w"> </span><span class="n">onlySupp</span><span class="p">)</span>
-<span class="n">allBFs</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] supp + dose + supp:dose : 1.651389e+15 ±3.73%
-[2] supp + dose             : 1.54362e+15  ±1.42%
-[3] dose                    : 2.769593e+13 ±0.01%
-[4] supp                    : 1.198757     ±0.01%
-
-Against denominator:
-  Intercept only 
----
-Bayes factor type: BFlinearModel, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">plot</span><span class="p">(</span><span class="n">allBFs</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../_images/6d8059f794972e6bbc651e8f5ba1458d951484dd1565a0a5b3bb928fc8b4ea5d.png" src="../_images/6d8059f794972e6bbc651e8f5ba1458d951484dd1565a0a5b3bb928fc8b4ea5d.png" />
-</div>
-</div>
-<p>The results from the interaction model and the no-interaction model are close. Let’s directly evaluate these two hypotheses against one another.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">full</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">noInteraction</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayes factor analysis
---------------
-[1] supp + dose + supp:dose : 1.02911 ±1.56%
-
-Against denominator:
-  len ~ supp + dose 
----
-Bayes factor type: BFlinearModel, JZS
-</pre></div>
-</div>
-</div>
-</div>
-<p>Even after direct comparison, there’s no clear difference between the two models. It would probably depend on the context what you decide to do with this information - if there’s prior literature to suggest that the interaction should play a role, you might lean toward using the more complex model even though the difference between the two isn’t dramatic in this case. Otherwise, it would make sense to stick with the simpler model.</p>
+</section>
+<section id="attribution">
+<h2>Attribution<a class="headerlink" href="#attribution" title="Link to this heading">#</a></h2>
 <p><em>Notebook authored by Krista Bond and edited by Charles Wu, Patience Stevens, and Amy Sentis.</em></p>
+<p>Revised investigation: 2026 course revision. Original authorship is retained; examples and explanatory text have been updated.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1086,7 +740,7 @@ Bayes factor type: BFlinearModel, JZS
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Bayes factor</p>
+        <p class="prev-next-title">Bayes factors and competing hypotheses</p>
       </div>
     </a>
     <a class="right-next"
@@ -1094,7 +748,7 @@ Bayes factor type: BFlinearModel, JZS
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Discussion questions</p>
+        <p class="prev-next-title">Discussion: Bayes factors and competing hypotheses</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1105,24 +759,22 @@ Bayes factor type: BFlinearModel, JZS
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Tutorial: Estimating Bayes factors</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals:</a></li>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-transparent-analytic-example">A transparent analytic example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretation">Interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-verify">Interpret and verify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-bayes-factor">What is a Bayes factor?</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-bayes-factor-with-a-simple-example">Implementing the Bayes factor with a simple example</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-bayes-factor-for-comparison-of-candidate-mixed-effect-models">Calculating the Bayes Factor for comparison of candidate mixed effect models</a></li>
-</ul>
-
   </nav></div>
 
 </div></div>
@@ -1136,7 +788,7 @@ Bayes factor type: BFlinearModel, JZS
   <div class="footer-item">
     
 <p class="component-author">
-By Roberto Vargas, Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
+By Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
 </p>
 
   </div>
@@ -1170,8 +822,8 @@ By Roberto Vargas, Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patie
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Models as testable hypotheses
 
-1. Provide two examples of a hypothesis, one stated in a falsifiable manner the other stated in an unfalsifiable manner. Explain why one can be falsified and the other cannot.
-
-2. Guest and Martin make the case that models act as mediators between theory and empirical observations. The lecture extended this idea by distinguising between generative models (mechanistic systems that generate predictions) and statistical models (descriptions of functional relationships), the latter being a formal description of the hypothesis being tested on empirical observations and the former being a less abstract formalism of your high level theory (e.g., an artificial neural network). Using a hypothetical example, illustrate how generative and statistical models work together to evaluate scientific theories.
+1. Audit a proposed simulator against its equation and verify recovery under both a nonzero effect and a null effect. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: A simulator can implement the wrong sign, unit, or source of dependence and still produce a convincing plot. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Translate the preceding theory into measurements and explicit predictions before organizing the data. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

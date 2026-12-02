@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Bayes factor &#8212; Data explorations</title>
+    <title>Bayes factors and competing hypotheses &#8212; Data explorations</title>
   
   
   
@@ -16,41 +16,45 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/course.css?v=d24b1db6" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -60,40 +64,37 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/bayes-factor-accepting-the-null';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Tutorial: Estimating Bayes factors" href="../notebooks/bayes-factor-accepting-the-null.html" />
-    <link rel="prev" title="Discussion questions" href="../discussions/reconsidering-the-p-value.html" />
+    <link rel="next" title="Investigation: Bayes factors and competing hypotheses" href="../notebooks/bayes-factor-accepting-the-null.html" />
+    <link rel="prev" title="Exercise: One null experiment becomes twenty opportunities" href="../exercises/reconsidering-the-p-value.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,7 +102,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,15 +109,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -126,7 +170,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -156,255 +201,226 @@
     
     
     <img src="../_static/information.png" class="logo__image only-light" alt="Data explorations - Home"/>
-    <script>document.write(`<img src="../_static/information.png" class="logo__image only-dark" alt="Data explorations - Home"/>`);</script>
+    <img src="../_static/information.png" class="logo__image only-dark pst-js-only" alt="Data explorations - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../intro.html">
-                    Data explorations
+                    Data Explorations
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="quantitative-epistemology.html">Quantitative epsitemology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/quantitative-epistemology.html">Tutorial: Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/getting-started.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../foundations/r-functions.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
 
 
 
-<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../foundations/matrix-refresher.html">Tutorial: Refresher on working with matrices</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../foundations/calculus-refresher.html">Tutorial: Refresher for solving ordinary least squares</a></li>
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/analysis-workflow.html">A shared analysis workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/lexical-data-investigation.html">From lexical records to a qualified prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/hcp-data-investigation.html">Brain volumes, Flanker performance, and limits of interpretation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/ai-assisted-analysis.html">AI-assisted analysis: specify, inspect, verify</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/ai-annotation-audit.html">Auditing AI-assisted annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/modern-model-comparison.html">Comparing a baseline and a tree ensemble</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="quantitative-epistemology.html">Quantitative epistemology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/quantitative-epistemology.html">Investigation: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/quantitative-epistemology.html">Exercise: Whose average reaction time?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="the-value-of-openness.html">The value of openness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-value-of-openness.html">Tutorial: Repositories and version control</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/01_the-value-of-openness.html">Exercise 1: Github &amp; Jupyter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-value-of-openness.html">Investigation: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-value-of-openness.html">Exercise: Reproduce a result from an incomplete handoff</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="what-is-a-theory.html">What is a theory?</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion questions</a></li>
-
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/what-is-a-theory.html">Investigation: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/what-is-a-theory.html">Exercise: Design a test that separates two explanations</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="models-as-testable-hypotheses.html">Models as testable hypotheses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/models-as-testable-hypotheses.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/02_models-as-testable-hypotheses.html">Exercise 2: Coding Habits &amp; Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/models-as-testable-hypotheses.html">Investigation: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/models-as-testable-hypotheses.html">Exercise: Can you recover the effect you built?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="data-as-objects-and-architectures.html">Data as objects and architectures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/data-as-objects-and-architectures.html">Tutorial: Data as Objects and Tidy Data</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise 3: Data objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/data-as-objects-and-architectures.html">Investigation: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise: Repair a join before it changes your science</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="techniques-for-data-cleansing.html">Techniques for data cleansing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/techniques-for-data-cleansing.html">Tutorial: Data Cleansing and the Tidyverse</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise 4: Data cleansing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="techniques-for-data-cleansing.html">Data quality and cleaning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/techniques-for-data-cleansing.html">Investigation: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise: Build an exclusion ledger you can defend</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="visualization-as-analysis.html">Visualization as analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/visualization-as-analysis.html">Tutorial: Basics of plotting</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise 5: Using ggplot</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/visualization-as-analysis.html">Investigation: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise: Find the pattern a mean hides</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="visualization-through-human-eyes.html">Visualization through human eyes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/visualization-through-human-eyes.html">Tutorial: More advanced plotting</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise 6: More plotting options</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/visualization-through-human-eyes.html">Investigation: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise: Redesign a figure for a reader’s task</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Knowledge</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="statistical-learning-theory.html">The bias-variance tradeoff</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion questions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="statistical-learning-theory.html">Statistical learning and the bias–variance tradeoff</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/statistical-learning-theory.html">Investigation: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/statistical-learning-theory.html">Exercise: Measure bias and variance at a fixed input</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="linear-models.html">Linear models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/linear-models.html">Tutorial: Refresher on working with matrices</a></li>
-
-
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise 7:  Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/linear-models.html">Investigation: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise: Translate coefficients back into scientific units</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="the-ordinary-least-squares-solution.html">The ordinary least squares solution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-ordinary-least-squares-solution.html">Tutorial: Refresher for solving oridinary least squares</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise 8:  Linear models, continued</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-ordinary-least-squares-solution.html">Investigation: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise: When the normal equations stop being invertible</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="limits-of-linear-regression.html">Limits and variations of linear regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/limits-of-linear-regression.html">Tutorial: More on linear models</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/limits-of-linear-regression.html">Investigation: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/limits-of-linear-regression.html">Exercise: A residual plot chooses the next question</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="classifiers.html">Classifiers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/classifiers.html">Tutorial: Basics classifiers</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise 9: Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/classifiers.html">Investigation: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise: Choose a threshold under unequal error costs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="mixed-effects-models.html">Mixed effects models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/mixed-effects-models.html">Tutorial: Running linear mixed effects models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise 10: Mixed effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/mixed-effects-models.html">Investigation: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise: Separate participant and item variation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="the-beauty-of-knn.html">The beauty of kNN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-beauty-of-knn.html">Tutorial: Running kNN models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise 11: The beauty of kNN</a></li>
-
-
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/the-beauty-of-knn.html">Investigation: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise: Can changing units change your neighbors?</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="cross-validation.html">Cross validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/cross-validation.html">Tutorial: Implementing cross validation</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise 12: Cross validation</a></li>
-
-
-
-
+<li class="toctree-l1 has-children"><a class="reference internal" href="cross-validation.html">Cross-validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/cross-validation.html">Investigation: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise: New trials or new people?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="resampling-methods.html">Resampling methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/resampling-methods.html">Tutorial: Boostrap and permutation tests</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise 13:  Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/resampling-methods.html">Investigation: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise: Resample people, not their repeated measurements</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="mediation-and-moderation.html">Mediation and moderation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/mediation-and-moderation.html">Tutorial: Running mediation and moderation models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise 14: Mediation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/mediation-and-moderation.html">Investigation: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise: An indirect effect with and without hidden confounding</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="power-analysis-via-simulations.html">Power analysis via simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/power-analysis-via-simulations.html">Tutorial: Running basic power analyses</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise 15: Power analyses</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="power-analysis-via-simulations.html">Study design and power via simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/power-analysis-via-simulations.html">Investigation: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise: Buy more participants or more trials?</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="selecting-the-best-model.html">Selecting the best model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/selecting-the-best-model.html">Tutorial: Model selection</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise 16: Model selection</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="selecting-the-best-model.html">Selecting a model for a purpose</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/selecting-the-best-model.html">Investigation: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise: How optimistic is the winning model?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="regularized-regression.html">Regularized regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/regularized-regression.html">Tutorial: Basic ridge and LASSO models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise 17: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/regularized-regression.html">Investigation: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise: Prediction stability versus feature stability</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="principal-component-methods.html">Principal component methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/principal-component-methods.html">Tutorial: Basic PCA approaches</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise 18: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/principal-component-methods.html">Investigation: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise: The low-variance direction carries the answer</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Understanding</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="reconsidering-the-p-value.html">Reconsidering the p-value</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/reconsidering-the-p-value.html">Investigation: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/reconsidering-the-p-value.html">Exercise: One null experiment becomes twenty opportunities</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Bayes factor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../notebooks/bayes-factor-accepting-the-null.html">Tutorial: Estimating Bayes factors</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion questions</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Bayes factors and competing hypotheses</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/bayes-factor-accepting-the-null.html">Investigation: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/bayes-factor-accepting-the-null.html">Exercise: Evidence for which alternative?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="errors-and-inferences.html">Errors and inferences</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/errors-and-inferences.html">Investigation: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/errors-and-inferences.html">Exercise: Audit a fabricated AI coding system</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="telling-your-data-story.html">Telling your data story</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/telling-your-data-story.html">Investigation: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/telling-your-data-story.html">Exercise: Turn an analysis into a claim a reader can check</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="theories-as-social-constructs.html">Theories as social constructs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/theories-as-social-constructs.html">Investigation: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/theories-as-social-constructs.html">Exercise: Two laboratories, one disputed generalization</a></li>
 </ul>
 </details></li>
 </ul>
@@ -415,9 +431,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -500,7 +521,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -514,25 +535,17 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -545,7 +558,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Bayes factor</h1>
+    <h1>Bayes factors and competing hypotheses</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -554,7 +567,14 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-question-and-the-claim">The question and the claim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-should-be-able-to-do">What you should be able to do</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-investigation">Worked investigation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge-the-result">Challenge the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-and-verification">Practice and verification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-across-lessons">Connection across lessons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#earlier-lecture-resources">Earlier lecture resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-readings">Required readings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-video">Lecture (Video)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slides-pdf">Slides (PDF)</a></li>
@@ -569,9 +589,41 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="bayes-factor">
-<h1>Bayes factor<a class="headerlink" href="#bayes-factor" title="Link to this heading">#</a></h1>
-<p>=======================</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="bayes-factors-and-competing-hypotheses">
+<h1>Bayes factors and competing hypotheses<a class="headerlink" href="#bayes-factors-and-competing-hypotheses" title="Link to this heading">#</a></h1>
+<section id="the-question-and-the-claim">
+<h2>The question and the claim<a class="headerlink" href="#the-question-and-the-claim" title="Link to this heading">#</a></h2>
+<p>A Bayes factor compares marginal likelihoods under specified models and parameter priors. Posterior model odds additionally require prior model odds. Evidence for a point null is different from demonstrating practical equivalence.</p>
+</section>
+<section id="what-you-should-be-able-to-do">
+<h2>What you should be able to do<a class="headerlink" href="#what-you-should-be-able-to-do" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Specify the scientific target and the observations needed to address it.</p></li>
+<li><p>Plot prior sensitivity and identify when evidence is inconclusive. Separate BF10, BF01, and posterior model probability.</p></li>
+<li><p>Explain the assumptions, uncertainty, and limits of your conclusion.</p></li>
+</ul>
+</section>
+<section id="worked-investigation">
+<h2>Worked investigation<a class="headerlink" href="#worked-investigation" title="Link to this heading">#</a></h2>
+<p>Compute an analytic Bayes factor for a normal mean with known sampling standard error and vary the proper alternative-prior scale. The <a class="reference internal" href="../notebooks/bayes-factor-accepting-the-null.html"><span class="std std-doc">worked notebook</span></a> is self-contained and uses documented teaching data. Its output is evidence about that example, not a finding about a human population.</p>
+</section>
+<section id="challenge-the-result">
+<h2>Challenge the result<a class="headerlink" href="#challenge-the-result" title="Link to this heading">#</a></h2>
+<p>A uniform prior does not make parameter priors irrelevant. Its range affects the marginal likelihood; improper priors generally do not define ordinary Bayes factors. Before running an analysis, predict what this failure would change. After running it, distinguish a software check from a scientific justification.</p>
+</section>
+<section id="practice-and-verification">
+<h2>Practice and verification<a class="headerlink" href="#practice-and-verification" title="Link to this heading">#</a></h2>
+<p>Complete the <a class="reference internal" href="../exercises/bayes-factor-accepting-the-null.html"><span class="std std-doc">exercise</span></a>, then discuss the <a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html"><span class="std std-doc">interpretation questions</span></a>. Submit a runnable notebook, your assumptions, and a short evidence-based interpretation. The <a class="reference internal" href="../guides/analysis-workflow.html"><span class="std std-doc">shared analysis workflow</span></a> defines the reporting and assessment standard.</p>
+<p>For AI assistance, first write your own target and expected behavior. Use generated suggestions as candidates, inspect the code or claims, and retain evidence of the checks you performed. The <a class="reference internal" href="../guides/ai-assisted-analysis.html"><span class="std std-doc">AI analysis guide</span></a> includes a saved-output activity that requires no account or paid service.</p>
+</section>
+<section id="connection-across-lessons">
+<h2>Connection across lessons<a class="headerlink" href="#connection-across-lessons" title="Link to this heading">#</a></h2>
+<p>Contrast tail probabilities with model-relative evidence, then evaluate how either approach can miss errors.</p>
+</section>
+<section id="earlier-lecture-resources">
+<h2>Earlier lecture resources<a class="headerlink" href="#earlier-lecture-resources" title="Link to this heading">#</a></h2>
+<p>The recordings and slides below are retained from the earlier course edition and have not been revised. Use the written chapter, revised notebook, and exercise for current definitions and procedures; earlier examples may conflict with the corrections described here.</p>
+</section>
 <section id="required-readings">
 <h2>Required readings<a class="headerlink" href="#required-readings" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://link.springer.com/article/10.3758/bf03194105">Wagenmakers, E. J. (2007). A practical solution to the pervasive problems of p values. Psychonomic bulletin &amp; review, 14(5), 779-804.</a></p>
@@ -619,12 +671,12 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../discussions/reconsidering-the-p-value.html"
+       href="../exercises/reconsidering-the-p-value.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Discussion questions</p>
+        <p class="prev-next-title">Exercise: One null experiment becomes twenty opportunities</p>
       </div>
     </a>
     <a class="right-next"
@@ -632,7 +684,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Tutorial: Estimating Bayes factors</p>
+        <p class="prev-next-title">Investigation: Bayes factors and competing hypotheses</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -643,15 +695,24 @@ document.write(`
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-question-and-the-claim">The question and the claim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-should-be-able-to-do">What you should be able to do</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-investigation">Worked investigation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge-the-result">Challenge the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-and-verification">Practice and verification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-across-lessons">Connection across lessons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#earlier-lecture-resources">Earlier lecture resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-readings">Required readings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-video">Lecture (Video)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slides-pdf">Slides (PDF)</a></li>
@@ -669,7 +730,7 @@ document.write(`
   <div class="footer-item">
     
 <p class="component-author">
-By Roberto Vargas, Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
+By Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, Fiona Horner
 </p>
 
   </div>
@@ -703,8 +764,8 @@ By Roberto Vargas, Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patie
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

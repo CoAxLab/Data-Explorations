@@ -1,6 +1,6 @@
-# Discussion questions
+# Discussion: Mediation and moderation
 
-1. Consider the following hypothesis: “Performance on a delayed discounting task is negatively impacted by childhood poverty, but only when there is a lack of community resources or evidence of neglect at home, and this effect is influenced by the amount of funding placed in local school districts as well as the age of the primary caregiver at home.” What is the graphical form of this hypothesis?
-
-2. Mediation and moderation models are a form of causal statistical model. What exactly does this mean? How does this impact how you both interpret the outcomes of a mediation or moderation model and how you communicate these inferences?
-
+1. Draw the causal graph, list assumptions, and compare estimates under a confounded and unconfounded simulator. Plot continuous interactions without median splitting. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Observed associations can mimic mediation. Correlation between predictors is not itself a violation of linear regression; causal identification is a different problem. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Apply the earlier distinction between prediction and explanation; power simulations must reproduce the actual planned analysis. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

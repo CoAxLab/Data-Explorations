@@ -1,0 +1,2 @@
+/* R plots use dark annotations; keep transparent exports legible in dark mode. */
+.cell_output img { background-color: white; }

@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Visualization as analysis
 
-1. Find an example of a data graphic from one of your papers or a paper you have recently read. Analyze the graphic along the six competing dimensions that Cairo proposed as competing goals between complexity and intelligibility.
-
-2. Yanai & Lercher (2020) made the case that being narrowly focused on hypotheses can result in missing meaningful patterns in your data. How do you reconcile their conclusion with the case made in the theory lectures that data analysis should be hypothesis driven?
+1. Produce a raw-data plot, a grouped summary, and a diagnostic plot. State one claim and one limitation for each. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Aggregating repeated observations hides dependence. A standard error for a mean is not a measure of the spread of individual observations. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Use the cleaning ledger to explain exclusions; the next chapter asks whether viewers can decode the plot accurately. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

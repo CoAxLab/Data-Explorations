@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Resampling methods
 
-1. A selling point for adopting a permutation test to evaluate the empirical probability of your null hypothesis is that it does not assume a shape (or, more accurately, a particular distribution) of your test statistic under the null hypothesis. But there is an assumption built into the permutation test that may not be valid in some cases. What is this assumption and how might it not be valid in specific contexts?
-
-2. Permutation testing is the gold standard for testing your observed effects against a null distribution. Bootstrapping is the gold standard to measure the confidence of a set of estimated effects. Cross-validation is the gold standard to measure the generalizability of a model. Each of these approaches involves the specification of various hyperparameters: p (permutations), m (resamples), or k (folds). In a perfect world we could maximize the benefit from all three, but the interaction of these hyperparameters in some cases increases the computational demand exponentially. Are there ways to have our cake and eat it too? Are there cases when we can be lax on some parameters rather than others?
+1. Name the resampling unit, statistic, null, and exchangeability restriction. Distinguish uncertainty in apparent accuracy from uncertainty in held-out performance. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Resampling trials as if they were independent ignores participant clustering. Arbitrarily permuting one correlated predictor need not implement a valid conditional null. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Keep the validation target fixed and use these uncertainty tools when interpreting indirect associations and study designs. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

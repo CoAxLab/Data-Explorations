@@ -1,6 +1,6 @@
-# Discussion questions
+# Discussion: Statistical learning and the bias–variance tradeoff
 
-1.	Verbally describe why increasing the dimensionality of your model (by adding more variables) can increase the variance/flexibility of the model. What should factor into your choice of increasing or decreasing model complexity (i.e., increasing or decreasing the number of dimensions/variables/parameters)?
-
-2.	Is finding the “optimal” point between where minimizing error and maximizing generalizability always the goal (i.e., finding the inflection point where delta-MSE between training and test are minimized)? Are there cases where you want a more generalizable but noisier model or, conversely, a model that is overfit to a training data? Give some examples
-
+1. Vary sample size and noise while keeping evaluation conditions fixed. Explain which parts of error change and why. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: A U-shaped curve is not guaranteed in every realized dataset or learning regime. Repeated simulation should estimate behavior rather than manufacture a desired curve. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Use the information/knowledge distinction to motivate held-out prediction; linear models provide the first concrete estimator. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

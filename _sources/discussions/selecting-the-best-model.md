@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Selecting a model for a purpose
 
-1. Stepwise selection methods are preferred over full model subset selection as the number of features (p) in your model increases due to their relative lower computational burden. What are cases where stepwise selection methods would give you dramatically different “best” models than a full model subset method?
-
-2. Information criterion, like AIC and BIC, are meant to adjust your goodness-of-fit measure to account for the complexity that arises with increased number of parameters in your model. Given how they are implemented they are not perfect adjustments. Is the bias of these sorts of measures in favor or against more complex models? Be specific as to why you think they may bias towards selection of models with more or fewer numbers of parameters.
+1. Prespecify candidates and the decision rule. Keep every simulated outcome, including an intercept-only or full-model winner. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Changing the random seed until an expected optimum appears selects favorable evidence. Reusing the test set for model search invalidates its role as a final assessment. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Combine honest validation and simulation; regularization offers a structured alternative to discrete subset search. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.
