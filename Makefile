@@ -1,13 +1,12 @@
-PYTHON ?= python
-BUILD_DIR ?= build/review
+PYTHON ?= .venv/bin/python
+WORK_DIR ?= build/work
 
 .PHONY: check execute build
 check:
 	$(PYTHON) scripts/check_book.py
 
 execute: check
-	$(PYTHON) scripts/execute_book.py --output $(BUILD_DIR)
+	$(PYTHON) scripts/execute_book.py --output "$(WORK_DIR)"
 
 build: execute
-	$(PYTHON) scripts/build_book.py build --all --warningiserror --keep-going $(BUILD_DIR)/book
-	$(PYTHON) scripts/check_rendered.py $(BUILD_DIR)/book/_build/html
+	$(PYTHON) scripts/render_book.py --work-dir "$(WORK_DIR)"

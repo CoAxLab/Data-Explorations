@@ -39,6 +39,6 @@ Frozen pretrained-feature and live-model extensions are specified but optional: 
 
 ## Reproducibility
 
-The build uses an isolated executed copy under `build/review`, leaving the old generated site untouched. Worked notebooks execute in fresh R kernels; incomplete student exercises are intentionally not executed. Local link/schema checks and a strict warning-as-error HTML build detect structural regressions. Python dependencies are fully resolved in `requirements-build.lock.txt`; `renv.lock` records the installed R package environment and its dependency closure. Recording a lock is distinct from testing a clean restore, and system requirements remain external.
+The build executes notebooks in an internal working copy under `build/work` and writes the validated public site to `book/_build/html`. This replaces the earlier separate review-output layout. Worked notebooks execute in fresh R kernels; incomplete student exercises are intentionally not executed. Local link/schema checks and a strict warning-as-error HTML build detect structural regressions. Python dependencies are fully resolved in `requirements-build.lock.txt`; `renv.lock` records the installed R package environment and its dependency closure. Recording a lock is distinct from testing a clean restore, and system requirements remain external.
 
 See `VALIDATION.md` for actual execution/build results and remaining review boundaries. No publication or Git commit was performed.

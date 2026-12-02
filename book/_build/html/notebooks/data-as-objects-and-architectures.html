@@ -1,99 +1,100 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" >
+<html lang="en" data-content_root="../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: Data as Objects and Tidy Data &#8212; Data explorations</title>
+    <title>Investigation: Data as objects and architectures &#8212; Data explorations</title>
   
   
   
   <script data-cfasync="false">
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/course.css?v=d24b1db6" />
   
-  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
-  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/jquery.js"></script>
-    <script src="../_static/underscore.js"></script>
-    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/data-as-objects-and-architectures';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Discussion questions" href="../discussions/data-as-objects-and-architectures.html" />
+    <link rel="next" title="Discussion: Data as objects and architectures" href="../discussions/data-as-objects-and-architectures.html" />
     <link rel="prev" title="Data as objects and architectures" href="../lectures/data-as-objects-and-architectures.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
+  <body data-default-mode="">
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,7 +102,6 @@ const thebe_selector_output = ".output, .cell_output"
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,16 +109,69 @@ const thebe_selector_output = ".output, .cell_output"
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
   
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -131,9 +184,13 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
+  
+    
   
 
 <a class="navbar-brand logo" href="../intro.html">
+  
   
   
   
@@ -143,246 +200,229 @@ const thebe_selector_output = ".output, .cell_output"
       
     
     
-    <img src="../_static/information.png" class="logo__image only-light" alt="Logo image"/>
-    <script>document.write(`<img src="../_static/information.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+    <img src="../_static/information.png" class="logo__image only-light" alt="Data explorations - Home"/>
+    <img src="../_static/information.png" class="logo__image only-dark pst-js-only" alt="Data explorations - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../intro.html">
-                    Data explorations
+                    Data Explorations
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/getting-started.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../foundations/r-functions.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../foundations/matrix-refresher.html">Tutorial: Refresher on working with matrices</a></li>
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../foundations/calculus-refresher.html">Tutorial: Refresher for solving ordinary least squares</a></li>
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/analysis-workflow.html">A shared analysis workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="lexical-data-investigation.html">From lexical records to a qualified prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hcp-data-investigation.html">Brain volumes, Flanker performance, and limits of interpretation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/ai-assisted-analysis.html">AI-assisted analysis: specify, inspect, verify</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ai-annotation-audit.html">Auditing AI-assisted annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modern-model-comparison.html">Comparing a baseline and a tree ensemble</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Information and Meaning</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/quantitative-epistemology.html">Quantitative epsitemology</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="quantitative-epistemology.html">Tutorial: Getting started</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion questions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/quantitative-epistemology.html">Quantitative epistemology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="quantitative-epistemology.html">Investigation: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/quantitative-epistemology.html">Discussion: Quantitative epistemology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/quantitative-epistemology.html">Exercise: Whose average reaction time?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-value-of-openness.html">The value of openness</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-value-of-openness.html">Tutorial: Repositories and version control</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-value-of-openness.html">Exercise 1: Github &amp; Jupyter</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-value-of-openness.html">The value of openness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="the-value-of-openness.html">Investigation: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-value-of-openness.html">Discussion: The value of openness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-value-of-openness.html">Exercise: Reproduce a result from an incomplete handoff</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/what-is-a-theory.html">What is a theory?</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/what-is-a-theory.html">What is a theory?</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="what-is-a-theory.html">Investigation: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/what-is-a-theory.html">Discussion: What is a theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/what-is-a-theory.html">Exercise: Design a test that separates two explanations</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/models-as-testable-hypotheses.html">Models as testable hypotheses</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="models-as-testable-hypotheses.html">Tutorial: Introduction to R, functions, and good coding habits</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/models-as-testable-hypotheses.html">Exercise 2: Coding Habits &amp; Functions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/models-as-testable-hypotheses.html">Models as testable hypotheses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="models-as-testable-hypotheses.html">Investigation: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/models-as-testable-hypotheses.html">Discussion: Models as testable hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/models-as-testable-hypotheses.html">Exercise: Can you recover the effect you built?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../lectures/data-as-objects-and-architectures.html">Data as objects and architectures</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Tutorial: Data as Objects and Tidy Data</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise 3: Data objects</a></li>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../lectures/data-as-objects-and-architectures.html">Data as objects and architectures</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Investigation: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/data-as-objects-and-architectures.html">Discussion: Data as objects and architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/data-as-objects-and-architectures.html">Exercise: Repair a join before it changes your science</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/techniques-for-data-cleansing.html">Techniques for data cleansing</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="techniques-for-data-cleansing.html">Tutorial: Data Cleansing and the Tidyverse</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise 4: Data cleansing</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/techniques-for-data-cleansing.html">Data quality and cleaning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="techniques-for-data-cleansing.html">Investigation: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/techniques-for-data-cleansing.html">Discussion: Data quality and cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/techniques-for-data-cleansing.html">Exercise: Build an exclusion ledger you can defend</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-as-analysis.html">Visualization as analysis</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="visualization-as-analysis.html">Tutorial: Basics of plotting</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise 5: Using ggplot</a></li>
-
-
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-as-analysis.html">Visualization as analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="visualization-as-analysis.html">Investigation: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-as-analysis.html">Discussion: Visualization as analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-as-analysis.html">Exercise: Find the pattern a mean hides</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-through-human-eyes.html">Visualization through human eyes</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="visualization-through-human-eyes.html">Tutorial: More advanced plotting</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise 6: More plotting options</a></li>
-
-
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/visualization-through-human-eyes.html">Visualization through human eyes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="visualization-through-human-eyes.html">Investigation: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/visualization-through-human-eyes.html">Discussion: Visualization through human eyes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/visualization-through-human-eyes.html">Exercise: Redesign a figure for a reader’s task</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Knowledge</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/statistical-learning-theory.html">The bias-variance tradeoff</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion questions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/statistical-learning-theory.html">Statistical learning and the bias–variance tradeoff</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="statistical-learning-theory.html">Investigation: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/statistical-learning-theory.html">Discussion: Statistical learning and the bias–variance tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/statistical-learning-theory.html">Exercise: Measure bias and variance at a fixed input</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/linear-models.html">Linear models</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="linear-models.html">Tutorial: Refresher on working with matrices</a></li>
-
-
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise 7:  Linear models</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/linear-models.html">Linear models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="linear-models.html">Investigation: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/linear-models.html">Discussion: Linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/linear-models.html">Exercise: Translate coefficients back into scientific units</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-ordinary-least-squares-solution.html">The ordinary least squares solution</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-ordinary-least-squares-solution.html">Tutorial: Refresher for solving oridinary least squares</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise 8:  Linear models, continued</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-ordinary-least-squares-solution.html">The ordinary least squares solution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="the-ordinary-least-squares-solution.html">Investigation: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-ordinary-least-squares-solution.html">Discussion: The ordinary least squares solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-ordinary-least-squares-solution.html">Exercise: When the normal equations stop being invertible</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/limits-of-linear-regression.html">Limits and variations of linear regression</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="limits-of-linear-regression.html">Tutorial: More on linear models</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/limits-of-linear-regression.html">Limits and variations of linear regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="limits-of-linear-regression.html">Investigation: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/limits-of-linear-regression.html">Discussion: Limits and variations of linear regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/limits-of-linear-regression.html">Exercise: A residual plot chooses the next question</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/classifiers.html">Classifiers</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="classifiers.html">Tutorial: Basics classifiers</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise 9: Classification</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/classifiers.html">Classifiers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="classifiers.html">Investigation: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/classifiers.html">Discussion: Classifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/classifiers.html">Exercise: Choose a threshold under unequal error costs</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mixed-effects-models.html">Mixed effects models</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="mixed-effects-models.html">Tutorial: Running linear mixed effects models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise 10: Mixed effects</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mixed-effects-models.html">Mixed effects models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mixed-effects-models.html">Investigation: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mixed-effects-models.html">Discussion: Mixed effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mixed-effects-models.html">Exercise: Separate participant and item variation</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-beauty-of-knn.html">The beauty of kNN</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-15"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="the-beauty-of-knn.html">Tutorial: Running kNN models</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise 11: The beauty of kNN</a></li>
-
-
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/the-beauty-of-knn.html">The beauty of kNN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="the-beauty-of-knn.html">Investigation: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/the-beauty-of-knn.html">Discussion: The beauty of kNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/the-beauty-of-knn.html">Exercise: Can changing units change your neighbors?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/cross-validation.html">Cross validation</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-16"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="cross-validation.html">Tutorial: Implementing cross validation</a></li>
-
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise 12: Cross validation</a></li>
-
-
-
-
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/cross-validation.html">Cross-validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cross-validation.html">Investigation: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/cross-validation.html">Discussion: Cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/cross-validation.html">Exercise: New trials or new people?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/resampling-methods.html">Resampling methods</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="resampling-methods.html">Tutorial: Boostrap and permutation tests</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise 13:  Resampling methods</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/resampling-methods.html">Resampling methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="resampling-methods.html">Investigation: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/resampling-methods.html">Discussion: Resampling methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/resampling-methods.html">Exercise: Resample people, not their repeated measurements</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mediation-and-moderation.html">Mediation and moderation</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="mediation-and-moderation.html">Tutorial: Running mediation and moderation models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise 14: Mediation</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/mediation-and-moderation.html">Mediation and moderation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mediation-and-moderation.html">Investigation: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/mediation-and-moderation.html">Discussion: Mediation and moderation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/mediation-and-moderation.html">Exercise: An indirect effect with and without hidden confounding</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/power-analysis-via-simulations.html">Power analysis via simulations</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="power-analysis-via-simulations.html">Tutorial: Running basic power analyses</a></li>
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise 15: Power analyses</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/power-analysis-via-simulations.html">Study design and power via simulations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="power-analysis-via-simulations.html">Investigation: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/power-analysis-via-simulations.html">Discussion: Study design and power via simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/power-analysis-via-simulations.html">Exercise: Buy more participants or more trials?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/selecting-the-best-model.html">Selecting the best model</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-20"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="selecting-the-best-model.html">Tutorial: Model selection</a></li>
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise 16: Model selection</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/selecting-the-best-model.html">Selecting a model for a purpose</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="selecting-the-best-model.html">Investigation: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/selecting-the-best-model.html">Discussion: Selecting a model for a purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/selecting-the-best-model.html">Exercise: How optimistic is the winning model?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/regularized-regression.html">Regularized regression</a><input class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-21"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="regularized-regression.html">Tutorial: Basic ridge and LASSO models</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise 17: Regularized regression</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/regularized-regression.html">Regularized regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="regularized-regression.html">Investigation: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/regularized-regression.html">Discussion: Regularized regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/regularized-regression.html">Exercise: Prediction stability versus feature stability</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/principal-component-methods.html">Principal component methods</a><input class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-22"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="principal-component-methods.html">Tutorial: Basic PCA approaches</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise 18: Principal component methods</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/principal-component-methods.html">Principal component methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="principal-component-methods.html">Investigation: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/principal-component-methods.html">Discussion: Principal component methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/principal-component-methods.html">Exercise: The low-variance direction carries the answer</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Understanding</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/reconsidering-the-p-value.html">Reconsidering the p-value</a><input class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-23"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion questions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/reconsidering-the-p-value.html">Reconsidering the p-value</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="reconsidering-the-p-value.html">Investigation: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/reconsidering-the-p-value.html">Discussion: Reconsidering the p-value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/reconsidering-the-p-value.html">Exercise: One null experiment becomes twenty opportunities</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/bayes-factor-accepting-the-null.html">Bayes factor</a><input class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-24"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="bayes-factor-accepting-the-null.html">Tutorial: Estimating Bayes factors</a></li>
-
-
-
-<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/bayes-factor-accepting-the-null.html">Bayes factors and competing hypotheses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="bayes-factor-accepting-the-null.html">Investigation: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/bayes-factor-accepting-the-null.html">Discussion: Bayes factors and competing hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/bayes-factor-accepting-the-null.html">Exercise: Evidence for which alternative?</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/errors-and-inferences.html">Errors and inferences</a><input class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-25"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/errors-and-inferences.html">Errors and inferences</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="errors-and-inferences.html">Investigation: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/errors-and-inferences.html">Discussion: Errors and inferences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/errors-and-inferences.html">Exercise: Audit a fabricated AI coding system</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/telling-your-data-story.html">Telling your data story</a><input class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-26"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/telling-your-data-story.html">Telling your data story</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="telling-your-data-story.html">Investigation: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/telling-your-data-story.html">Discussion: Telling your data story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/telling-your-data-story.html">Exercise: Turn an analysis into a claim a reader can check</a></li>
 </ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/theories-as-social-constructs.html">Theories as social constructs</a><input class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-27"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion questions</a></li>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lectures/theories-as-social-constructs.html">Theories as social constructs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="theories-as-social-constructs.html">Investigation: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../discussions/theories-as-social-constructs.html">Discussion: Theories as social constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/theories-as-social-constructs.html">Exercise: Two laboratories, one disputed generalization</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 
     </div>
@@ -391,14 +431,19 @@ const thebe_selector_output = ".output, .cell_output"
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -407,14 +452,14 @@ const thebe_selector_output = ".output, .cell_output"
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -424,55 +469,6 @@ const thebe_selector_output = ".output, .cell_output"
         <div class="header-article-item">
 
 <div class="article-header-buttons">
-
-
-
-
-
-<div class="dropdown dropdown-launch-buttons">
-  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
-    <i class="fas fa-rocket"></i>
-  </button>
-  <ul class="dropdown-menu">
-      
-      
-      
-      <li><a href="https://mybinder.org/v2/gh/CoAxLab/Data-Explorations/main?urlpath=tree/book/notebooks/data-as-objects-and-architectures.ipynb" target="_blank"
-   class="btn btn-sm dropdown-item"
-   title="Launch onBinder"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  
-    <img src="../_static/images/logo_binder.svg">
-  </span>
-<span class="btn__text-container">Binder</span>
-</a>
-</li>
-      
-      
-      
-      
-      <li><a href="https://colab.research.google.com/github/CoAxLab/Data-Explorations/blob/main/book/notebooks/data-as-objects-and-architectures.ipynb" target="_blank"
-   class="btn btn-sm dropdown-item"
-   title="Launch onColab"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  
-    <img src="../_static/images/logo_colab.png">
-  </span>
-<span class="btn__text-container">Colab</span>
-</a>
-</li>
-      
-  </ul>
-</div>
-
 
 
 
@@ -525,7 +521,7 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -538,26 +534,20 @@ const thebe_selector_output = ".output, .cell_output"
 </button>
 
 
-<script>
-document.write(`
-  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
-    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
-    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
-  </button>
-`);
-</script>
 
-<script>
-document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-  </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -568,7 +558,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Tutorial: Data as Objects and Tidy Data</h1>
+    <h1>Investigation: Data as objects and architectures</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -577,15 +567,12 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Tutorial: Data as Objects and Tidy Data</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals:</a></li>
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-join-that-runs-but-changes-the-sample">A join that runs but changes the sample</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-to-real-data">Transfer to real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-verify">Interpret and verify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tidy-data">Tidy Data</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#interacting-with-model-objects-in-r">Interacting with model objects in R</a></li>
-</ul>
-
             </nav>
         </div>
     </div>
@@ -594,232 +581,65 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="tutorial-data-as-objects-and-tidy-data">
-<h1>Tutorial: Data as Objects and Tidy Data<a class="headerlink" href="#tutorial-data-as-objects-and-tidy-data" title="Permalink to this heading">#</a></h1>
-<section id="goals">
-<h2>Goals:<a class="headerlink" href="#goals" title="Permalink to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Learn about Tidy Data, long data, and wide data</p></li>
-<li><p>Learn how to interact with model objects in R, including extracting coefficients</p></li>
-</ul>
-</section>
-</section>
-<hr class="docutils" />
-<section class="tex2jax_ignore mathjax_ignore" id="tidy-data">
-<h1>Tidy Data<a class="headerlink" href="#tidy-data" title="Permalink to this heading">#</a></h1>
-<p>When you are working with data frames, it is best practice to keep your data <strong>tidy</strong>. <strong>Tidy data</strong> is a very specific term in which the following are true:</p>
-<ul class="simple">
-<li><p>Columns are variables</p></li>
-<li><p>Rows are individual observations</p></li>
-<li><p>Observation for each variable is stored in the corresponding cell</p></li>
-</ul>
-<p>There are two versions of the tidy data format - long and wide. To illustrate the difference, imagine a repeated measures dataset, where you gather four observations for each subject at four different time points. In the <strong>long data</strong> format, each row represents an <strong>observation</strong> at a specific timepoint for a specific subject. Each subject has multiple rows of observations. The columns will be <em>subject</em>, <em>timepoint</em>, and <em>observation</em>. For example:</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="investigation-data-as-objects-and-architectures">
+<h1>Investigation: Data as objects and architectures<a class="headerlink" href="#investigation-data-as-objects-and-architectures" title="Link to this heading">#</a></h1>
+<p>Data structure encodes the unit of observation. Tidy tables put variables in columns and observations in rows, but the observational unit must be defined first. Long and wide are shapes, not automatic guarantees of tidiness or correctness.</p>
+<p><strong>Question.</strong> Separate trial, participant, and item tables; join item attributes to trials and detect a duplicate key that multiplies rows.</p>
+<p><strong>Before running:</strong> write the result you expect and what would challenge it. Data are simulated unless explicitly identified otherwise.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">long_data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">each</span><span class="o">=</span><span class="m">4</span><span class="p">),</span><span class="w">  </span><span class="c1"># rep repeats a vector n times</span>
-<span class="w">                        </span><span class="n">timepoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="o">=</span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="c1"># same as previous</span>
-<span class="w">                        </span><span class="n">observation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="m">12</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">))</span><span class="w"> </span><span class="c1">#rnorm simulates a normal distribution</span>
-<span class="n">long_data</span><span class="w"> </span><span class="c1"># print out long data table</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Open this notebook from book/notebooks (or book/exercises).</span>
+<span class="n">course_path</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="s">"../R/course.R"</span><span class="p">))</span><span class="w"> </span><span class="s">"../R/course.R"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"book/R/course.R"</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="n">course_path</span><span class="p">))</span>
+<span class="nf">source</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">432</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">simulate_trials</span><span class="p">()</span>
+<span class="n">trials</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"trial_id"</span><span class="p">,</span><span class="s">"subject"</span><span class="p">,</span><span class="s">"item"</span><span class="p">,</span><span class="s">"rt"</span><span class="p">,</span><span class="s">"correct"</span><span class="p">)]</span>
+<span class="n">items</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">unique</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"item"</span><span class="p">,</span><span class="s">"length"</span><span class="p">,</span><span class="s">"frequency"</span><span class="p">)])</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="o">!</span><span class="nf">anyDuplicated</span><span class="p">(</span><span class="n">items</span><span class="o">$</span><span class="n">item</span><span class="p">),</span><span class="w"> </span><span class="o">!</span><span class="nf">anyDuplicated</span><span class="p">(</span><span class="n">trials</span><span class="o">$</span><span class="n">trial_id</span><span class="p">))</span>
+<span class="n">joined</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="n">by</span><span class="o">=</span><span class="s">"item"</span><span class="p">,</span><span class="n">all.x</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="n">sort</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span><span class="o">==</span><span class="nf">nrow</span><span class="p">(</span><span class="n">trials</span><span class="p">),</span><span class="w"> </span><span class="o">!</span><span class="nf">anyNA</span><span class="p">(</span><span class="n">joined</span><span class="o">$</span><span class="n">frequency</span><span class="p">))</span>
+<span class="nf">head</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 12 × 3</caption>
+<caption>A data.frame: 6 × 7</caption>
 <thead>
-	<tr><th scope=col>subject</th><th scope=col>timepoint</th><th scope=col>observation</th></tr>
-	<tr><th scope=col>&lt;int&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
+	<tr><th></th><th scope=col>item</th><th scope=col>trial_id</th><th scope=col>subject</th><th scope=col>rt</th><th scope=col>correct</th><th scope=col>length</th><th scope=col>frequency</th></tr>
+	<tr><th></th><th scope=col>&lt;fct&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;fct&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-	<tr><td>1</td><td>1</td><td>-1.09</td></tr>
-	<tr><td>1</td><td>2</td><td> 0.10</td></tr>
-	<tr><td>1</td><td>3</td><td> 0.84</td></tr>
-	<tr><td>1</td><td>4</td><td> 1.09</td></tr>
-	<tr><td>2</td><td>1</td><td>-0.81</td></tr>
-	<tr><td>2</td><td>2</td><td>-0.13</td></tr>
-	<tr><td>2</td><td>3</td><td> 0.76</td></tr>
-	<tr><td>2</td><td>4</td><td>-0.44</td></tr>
-	<tr><td>3</td><td>1</td><td> 2.09</td></tr>
-	<tr><td>3</td><td>2</td><td>-1.62</td></tr>
-	<tr><td>3</td><td>3</td><td> 0.95</td></tr>
-	<tr><td>3</td><td>4</td><td>-0.09</td></tr>
+	<tr><th scope=row>1</th><td>1</td><td>1</td><td>1 </td><td>646.9188</td><td>1</td><td>8</td><td>1.624019</td></tr>
+	<tr><th scope=row>2</th><td>1</td><td>2</td><td>24</td><td>606.2979</td><td>1</td><td>8</td><td>1.624019</td></tr>
+	<tr><th scope=row>3</th><td>1</td><td>3</td><td>17</td><td>717.1454</td><td>1</td><td>8</td><td>1.624019</td></tr>
+	<tr><th scope=row>4</th><td>1</td><td>4</td><td>35</td><td>591.9779</td><td>1</td><td>8</td><td>1.624019</td></tr>
+	<tr><th scope=row>5</th><td>1</td><td>5</td><td>23</td><td>734.8015</td><td>1</td><td>8</td><td>1.624019</td></tr>
+	<tr><th scope=row>6</th><td>1</td><td>6</td><td>16</td><td>610.3224</td><td>0</td><td>8</td><td>1.624019</td></tr>
 </tbody>
 </table>
 </div></div>
 </div>
-<p>Alternatively, the data can be organized in a <strong>wide format</strong>, in which each row is a single <strong>subject</strong>, the four different timepoints are represented as different columns, and the observation for each timepoint is stored at a cell within that column. Like this (don’t worry about the code for now, it is explained in the next tutorial):</p>
+<section id="a-join-that-runs-but-changes-the-sample">
+<h2>A join that runs but changes the sample<a class="headerlink" href="#a-join-that-runs-but-changes-the-sample" title="Link to this heading">#</a></h2>
+<p>The item table must have one row per item. Duplicating one key changes the number of trials after a join. Always state expected cardinality before merging.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">tidyverse</span><span class="p">)</span><span class="w"> </span><span class="c1">#We&#39;ll learn about this package in the next tutorial!</span>
-
-<span class="n">long_data</span><span class="w">  </span><span class="o">%&gt;%</span><span class="w"> </span><span class="c1"># This is a pipe. We will learn about this later</span>
-<span class="w">    </span><span class="nf">mutate</span><span class="p">(</span><span class="n">timepoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="s">&#39;time&#39;</span><span class="p">,</span><span class="n">timepoint</span><span class="p">))</span><span class="w">  </span><span class="o">%&gt;%</span><span class="w">  </span><span class="c1"># mutate makes a new column</span>
-<span class="w">    </span><span class="nf">spread</span><span class="p">(</span><span class="n">timepoint</span><span class="p">,</span><span class="w"> </span><span class="n">observation</span><span class="p">)</span><span class="w"> </span><span class="c1"># spread pushes an observation across multiple columns</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 3 × 5</caption>
-<thead>
-	<tr><th scope=col>subject</th><th scope=col>time1</th><th scope=col>time2</th><th scope=col>time3</th><th scope=col>time4</th></tr>
-	<tr><th scope=col>&lt;int&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
-</thead>
-<tbody>
-	<tr><td>1</td><td>-1.09</td><td> 0.10</td><td>0.84</td><td> 1.09</td></tr>
-	<tr><td>2</td><td>-0.81</td><td>-0.13</td><td>0.76</td><td>-0.44</td></tr>
-	<tr><td>3</td><td> 2.09</td><td>-1.62</td><td>0.95</td><td>-0.09</td></tr>
-</tbody>
-</table>
-</div></div>
-</div>
-</section>
-<hr class="docutils" />
-<section class="tex2jax_ignore mathjax_ignore" id="interacting-with-model-objects-in-r">
-<h1>Interacting with model objects in R<a class="headerlink" href="#interacting-with-model-objects-in-r" title="Permalink to this heading">#</a></h1>
-<p>Whenever you run a regression or any other type of model, the resulting model is saved in an <strong>object</strong> with properties you can access. This is handy for fitting a model once, and then referencing different aspects of that model’s performance and fit. Let’s see an example:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># generate data where y is a function of two variables, x1 and x2</span>
-<span class="n">x1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">-4</span><span class="p">,</span><span class="m">4</span><span class="p">,</span><span class="m">0.5</span><span class="p">)</span><span class="w"> </span><span class="c1">#generate data ranging from -4 to 4 in steps of 0.5</span>
-<span class="n">x2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">-4</span><span class="p">,</span><span class="m">4</span><span class="p">,</span><span class="m">0.5</span><span class="p">)</span>
-
-<span class="c1">#specify a sigmoidal relationship between x1 and y</span>
-<span class="c1">#and a linear relationship between x2 and y</span>
-<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">expand.grid</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="o">=</span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
-<span class="w">    </span><span class="nf">mutate</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="p">(</span><span class="m">1</span><span class="o">+</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.1</span><span class="o">*</span><span class="n">x2</span><span class="p">)</span>
-
-<span class="nf">head</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 6 × 3</caption>
-<thead>
-	<tr><th></th><th scope=col>x1</th><th scope=col>x2</th><th scope=col>y</th></tr>
-	<tr><th></th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
-</thead>
-<tbody>
-	<tr><th scope=row>1</th><td>-4.0</td><td>-4</td><td>-0.3820138</td></tr>
-	<tr><th scope=row>2</th><td>-3.5</td><td>-4</td><td>-0.3706878</td></tr>
-	<tr><th scope=row>3</th><td>-3.0</td><td>-4</td><td>-0.3525741</td></tr>
-	<tr><th scope=row>4</th><td>-2.5</td><td>-4</td><td>-0.3241418</td></tr>
-	<tr><th scope=row>5</th><td>-2.0</td><td>-4</td><td>-0.2807971</td></tr>
-	<tr><th scope=row>6</th><td>-1.5</td><td>-4</td><td>-0.2175745</td></tr>
-</tbody>
-</table>
-</div></div>
-</div>
-<p>Note that <code class="docutils literal notranslate"><span class="pre">expand.grid</span></code> just creates a data frame with all possible pairs of the input variables. So here, each value of <code class="docutils literal notranslate"><span class="pre">x1</span></code> was paired with an <code class="docutils literal notranslate"><span class="pre">x2</span></code> value of -4, then with an <code class="docutils literal notranslate"><span class="pre">x2</span></code> value of -3.5, etc…</p>
-<p>We’ll learn more about the pipe (%&gt;%) and <code class="docutils literal notranslate"><span class="pre">mutate</span></code> in the next tutorial!</p>
-<p>Here is how y depends on x1 and x2:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># setting figure size</span>
-<span class="nf">options</span><span class="p">(</span><span class="n">repr.plot.width</span><span class="o">=</span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">repr.plot.height</span><span class="o">=</span><span class="m">8</span><span class="p">)</span>
-
-<span class="n">dat</span><span class="w">  </span><span class="o">%&gt;%</span>
-<span class="w">    </span><span class="nf">gather</span><span class="p">(</span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="c1"># make it long format - only x1 or x2 in each row</span>
-<span class="w">    </span><span class="nf">ggplot</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="c1"># we will learn aboug ggplot in a later tutorial</span>
-<span class="w">    </span><span class="nf">stat_summary</span><span class="p">(</span><span class="n">geom</span><span class="o">=</span><span class="s">&#39;point&#39;</span><span class="p">,</span><span class="n">fun</span><span class="o">=</span><span class="n">mean</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
-<span class="w">    </span><span class="nf">stat_summary</span><span class="p">(</span><span class="n">geom</span><span class="o">=</span><span class="s">&#39;line&#39;</span><span class="p">,</span><span class="n">fun</span><span class="o">=</span><span class="n">mean</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
-<span class="w">    </span><span class="nf">facet_wrap</span><span class="p">(</span><span class="o">~</span><span class="n">var</span><span class="p">)</span><span class="w"> </span><span class="c1"># optimally wraps figures as needed</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../_images/70f9b71921cb130aa56957e84e0b934481be1be34f0c2257a2a0e3c443e1f8be.png" src="../_images/70f9b71921cb130aa56957e84e0b934481be1be34f0c2257a2a0e3c443e1f8be.png" />
-</div>
-</div>
-<p>Now, let’s add some noise and try to fit a regression model</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#create new y_obs variable with normally distributed noise</span>
-<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">mutate</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">y_obs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">mean</span><span class="o">=</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">sd</span><span class="o">=</span><span class="m">0.1</span><span class="p">))</span>
-
-<span class="c1">#fit a linear model to find the regression coefficients</span>
-<span class="n">model_fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">y_obs</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>The resulting model is saved in the <code class="docutils literal notranslate"><span class="pre">model_fit</span></code> variable. This is the “model object”, and you can do a number of things with it. First, the <code class="docutils literal notranslate"><span class="pre">str()</span></code> command, which is a general function for printing the structure of r objects, will tell you what you can find in the model object. As you can see below, it is a list of different variables, which you can access by typing the name of the model, followed by <code class="docutils literal notranslate"><span class="pre">$variable</span></code>.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">str</span><span class="p">(</span><span class="n">model_fit</span><span class="p">)</span><span class="w"> </span><span class="c1">#print the structure of the model object</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>List of 12
- $ coefficients : Named num [1:3] 0.4996 0.1507 0.0999
-  ..- attr(*, &quot;names&quot;)= chr [1:3] &quot;(Intercept)&quot; &quot;x1&quot; &quot;x2&quot;
- $ residuals    : Named num [1:289] 0.0767 0.1405 0.0611 -0.0984 -0.0678 ...
-  ..- attr(*, &quot;names&quot;)= chr [1:289] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;4&quot; ...
- $ effects      : Named num [1:289] -8.4925 6.2743 4.1608 -0.1134 -0.0814 ...
-  ..- attr(*, &quot;names&quot;)= chr [1:289] &quot;(Intercept)&quot; &quot;x1&quot; &quot;x2&quot; &quot;&quot; ...
- $ rank         : int 3
- $ fitted.values: Named num [1:289] -0.503 -0.427 -0.352 -0.277 -0.201 ...
-  ..- attr(*, &quot;names&quot;)= chr [1:289] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;4&quot; ...
- $ assign       : int [1:3] 0 1 2
- $ qr           :List of 5
-  ..$ qr   : num [1:289, 1:3] -17 0.0588 0.0588 0.0588 0.0588 ...
-  .. ..- attr(*, &quot;dimnames&quot;)=List of 2
-  .. .. ..$ : chr [1:289] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;4&quot; ...
-  .. .. ..$ : chr [1:3] &quot;(Intercept)&quot; &quot;x1&quot; &quot;x2&quot;
-  .. ..- attr(*, &quot;assign&quot;)= int [1:3] 0 1 2
-  ..$ qraux: num [1:3] 1.06 1.08 1.09
-  ..$ pivot: int [1:3] 1 2 3
-  ..$ tol  : num 1e-07
-  ..$ rank : int 3
-  ..- attr(*, &quot;class&quot;)= chr &quot;qr&quot;
- $ df.residual  : int 286
- $ xlevels      : Named list()
- $ call         : language lm(formula = y_obs ~ x1 + x2, data = dat)
- $ terms        :Classes &#39;terms&#39;, &#39;formula&#39;  language y_obs ~ x1 + x2
-  .. ..- attr(*, &quot;variables&quot;)= language list(y_obs, x1, x2)
-  .. ..- attr(*, &quot;factors&quot;)= int [1:3, 1:2] 0 1 0 0 0 1
-  .. .. ..- attr(*, &quot;dimnames&quot;)=List of 2
-  .. .. .. ..$ : chr [1:3] &quot;y_obs&quot; &quot;x1&quot; &quot;x2&quot;
-  .. .. .. ..$ : chr [1:2] &quot;x1&quot; &quot;x2&quot;
-  .. ..- attr(*, &quot;term.labels&quot;)= chr [1:2] &quot;x1&quot; &quot;x2&quot;
-  .. ..- attr(*, &quot;order&quot;)= int [1:2] 1 1
-  .. ..- attr(*, &quot;intercept&quot;)= int 1
-  .. ..- attr(*, &quot;response&quot;)= int 1
-  .. ..- attr(*, &quot;.Environment&quot;)=&lt;environment: R_GlobalEnv&gt; 
-  .. ..- attr(*, &quot;predvars&quot;)= language list(y_obs, x1, x2)
-  .. ..- attr(*, &quot;dataClasses&quot;)= Named chr [1:3] &quot;numeric&quot; &quot;numeric&quot; &quot;numeric&quot;
-  .. .. ..- attr(*, &quot;names&quot;)= chr [1:3] &quot;y_obs&quot; &quot;x1&quot; &quot;x2&quot;
- $ model        :&#39;data.frame&#39;:	289 obs. of  3 variables:
-  ..$ y_obs: num [1:289] -0.426 -0.287 -0.291 -0.375 -0.269 ...
-  ..$ x1   : num [1:289] -4 -3.5 -3 -2.5 -2 -1.5 -1 -0.5 0 0.5 ...
-  ..$ x2   : num [1:289] -4 -4 -4 -4 -4 -4 -4 -4 -4 -4 ...
-  ..- attr(*, &quot;terms&quot;)=Classes &#39;terms&#39;, &#39;formula&#39;  language y_obs ~ x1 + x2
-  .. .. ..- attr(*, &quot;variables&quot;)= language list(y_obs, x1, x2)
-  .. .. ..- attr(*, &quot;factors&quot;)= int [1:3, 1:2] 0 1 0 0 0 1
-  .. .. .. ..- attr(*, &quot;dimnames&quot;)=List of 2
-  .. .. .. .. ..$ : chr [1:3] &quot;y_obs&quot; &quot;x1&quot; &quot;x2&quot;
-  .. .. .. .. ..$ : chr [1:2] &quot;x1&quot; &quot;x2&quot;
-  .. .. ..- attr(*, &quot;term.labels&quot;)= chr [1:2] &quot;x1&quot; &quot;x2&quot;
-  .. .. ..- attr(*, &quot;order&quot;)= int [1:2] 1 1
-  .. .. ..- attr(*, &quot;intercept&quot;)= int 1
-  .. .. ..- attr(*, &quot;response&quot;)= int 1
-  .. .. ..- attr(*, &quot;.Environment&quot;)=&lt;environment: R_GlobalEnv&gt; 
-  .. .. ..- attr(*, &quot;predvars&quot;)= language list(y_obs, x1, x2)
-  .. .. ..- attr(*, &quot;dataClasses&quot;)= Named chr [1:3] &quot;numeric&quot; &quot;numeric&quot; &quot;numeric&quot;
-  .. .. .. ..- attr(*, &quot;names&quot;)= chr [1:3] &quot;y_obs&quot; &quot;x1&quot; &quot;x2&quot;
- - attr(*, &quot;class&quot;)= chr &quot;lm&quot;
-</pre></div>
-</div>
-</div>
-</div>
-<p>For example, if we want to extract the estimated regression coefficients, we can type this, which returns a named vector.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">model_fit</span><span class="o">$</span><span class="n">coefficients</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">bad_items</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="n">items</span><span class="p">,</span><span class="n">items</span><span class="p">[</span><span class="m">1</span><span class="p">,])</span>
+<span class="n">bad_join</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span><span class="n">bad_items</span><span class="p">,</span><span class="n">by</span><span class="o">=</span><span class="s">"item"</span><span class="p">,</span><span class="n">all.x</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">original</span><span class="o">=</span><span class="nf">nrow</span><span class="p">(</span><span class="n">trials</span><span class="p">),</span><span class="w"> </span><span class="n">valid_join</span><span class="o">=</span><span class="nf">nrow</span><span class="p">(</span><span class="n">joined</span><span class="p">),</span><span class="w"> </span><span class="n">duplicated_join</span><span class="o">=</span><span class="nf">nrow</span><span class="p">(</span><span class="n">bad_join</span><span class="p">))</span>
+<span class="nf">stopifnot</span><span class="p">(</span><span class="nf">anyDuplicated</span><span class="p">(</span><span class="n">bad_items</span><span class="o">$</span><span class="n">item</span><span class="p">)</span><span class="o">&gt;</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">bad_join</span><span class="p">)</span><span class="o">&gt;</span><span class="nf">nrow</span><span class="p">(</span><span class="n">trials</span><span class="p">))</span>
+<span class="n">schema</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"trial_id"</span><span class="p">,</span><span class="s">"subject"</span><span class="p">,</span><span class="s">"item"</span><span class="p">,</span><span class="s">"rt"</span><span class="p">,</span><span class="s">"correct"</span><span class="p">),</span><span class="n">meaning</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"unique trial key"</span><span class="p">,</span><span class="s">"participant key"</span><span class="p">,</span><span class="s">"word key"</span><span class="p">,</span><span class="s">"reaction time in ms"</span><span class="p">,</span><span class="s">"1=correct, 0=incorrect"</span><span class="p">))</span>
+<span class="n">schema</span>
 </pre></div>
 </div>
 </div>
@@ -829,88 +649,75 @@ document.write(`
 .dl-inline>dt, .dl-inline>dd {float: none; width: auto; display: inline-block}
 .dl-inline>dt::after {content: ":\0020"; padding-right: .5ex}
 .dl-inline>dt:not(:first-of-type) {padding-left: .5ex}
-</style><dl class=dl-inline><dt>(Intercept)</dt><dd>0.499559922079091</dd><dt>x1</dt><dd>0.150675486478537</dd><dt>x2</dt><dd>0.0999191218958173</dd></dl>
-</div></div>
-</div>
-<p>If we run multiple models, we might want to store these values in a data.frame, rather than a named vector like this:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#store the coefficients in a variable</span>
-<span class="n">coef</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">model_fit</span><span class="o">$</span><span class="n">coefficients</span>
-
-<span class="c1">#save the name/value of the coefficients in a dataframe</span>
-<span class="nf">data.frame</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="n">coef</span><span class="p">),</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">coef</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 3 × 2</caption>
+</style><dl class=dl-inline><dt>original</dt><dd>1080</dd><dt>valid_join</dt><dd>1080</dd><dt>duplicated_join</dt><dd>1116</dd></dl>
+</div><div class="output text_html"><table class="dataframe">
+<caption>A data.frame: 5 × 2</caption>
 <thead>
-	<tr><th></th><th scope=col>name</th><th scope=col>value</th></tr>
-	<tr><th></th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
+	<tr><th scope=col>variable</th><th scope=col>meaning</th></tr>
+	<tr><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th></tr>
 </thead>
 <tbody>
-	<tr><th scope=row>(Intercept)</th><td>(Intercept)</td><td>0.49955992</td></tr>
-	<tr><th scope=row>x1</th><td>x1         </td><td>0.15067549</td></tr>
-	<tr><th scope=row>x2</th><td>x2         </td><td>0.09991912</td></tr>
+	<tr><td>trial_id</td><td>unique trial key      </td></tr>
+	<tr><td>subject </td><td>participant key       </td></tr>
+	<tr><td>item    </td><td>word key              </td></tr>
+	<tr><td>rt      </td><td>reaction time in ms   </td></tr>
+	<tr><td>correct </td><td>1=correct, 0=incorrect</td></tr>
 </tbody>
 </table>
 </div></div>
 </div>
-<p>You can also extract the prediction of the model. They are stored under <code class="docutils literal notranslate"><span class="pre">$fitted.values</span></code>, or you can get them by typing <code class="docutils literal notranslate"><span class="pre">fitted(model_fit)</span></code>, which returns the same values. Then, we can plot the observed values against the predicted values:</p>
+</section>
+<section id="transfer-to-real-data">
+<h2>Transfer to real data<a class="headerlink" href="#transfer-to-real-data" title="Link to this heading">#</a></h2>
+<p>The bundled English Lexicon Project files under book/exercises/lexDat can replace the simulation after their data dictionary, licensing, keys, and missing-value encodings are checked. BIDS-style organization is useful for neuroimaging: separate raw and derived data and describe transformations. A file layout does not validate its contents.</p>
+</section>
+<section id="interpret-and-verify">
+<h2>Interpret and verify<a class="headerlink" href="#interpret-and-verify" title="Link to this heading">#</a></h2>
+<p>Document keys, units, missing-value codes, and table relationships. Demonstrate a key check and a row-count check.</p>
+<p><strong>Failure to consider:</strong> A join that silently duplicates trials changes the weighting of observations and can create false precision.</p>
+<p>Report the target, the numerical result with its units, the relevant uncertainty, and one limitation. Distinguish what is established by the simulation from what would require real data.</p>
+<p><strong>AI audit:</strong> critique the saved faulty claim in the companion exercise before using any live assistant. If you use AI, record the relevant suggestion, your independent check, and the final decision.</p>
+<p>The hypothesis determines the observational unit; data-quality checks protect that unit during transformation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#extract model estimate of y for each x and store in df as fitted</span>
-<span class="n">dat</span><span class="o">$</span><span class="n">fitted</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">model_fit</span><span class="o">$</span><span class="n">fitted.values</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">sessionInfo</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R version 4.2.1 (2022-06-23)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS 15.7.7
 
-<span class="nf">head</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span><span class="w"> </span><span class="c1">#we see &quot;fitted&quot; column added</span>
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRblas.0.dylib
+LAPACK: /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRlapack.dylib
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] fansi_1.0.3         crayon_1.5.1        digest_0.6.29      
+ [4] utf8_1.2.2          IRdisplay_1.1       repr_1.1.4         
+ [7] lifecycle_1.0.1     jsonlite_1.8.0      evaluate_0.15      
+[10] pillar_1.8.0        rlang_1.0.6         cli_3.3.0          
+[13] uuid_1.1-0          vctrs_0.4.1         IRkernel_1.3.0.9000
+[16] tools_4.2.1         glue_1.6.2          fastmap_1.1.0      
+[19] compiler_4.2.1      base64enc_0.1-3     pbdZMQ_0.3-7       
+[22] htmltools_0.5.3    
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output text_html"><table class="dataframe">
-<caption>A data.frame: 6 × 5</caption>
-<thead>
-	<tr><th></th><th scope=col>x1</th><th scope=col>x2</th><th scope=col>y</th><th scope=col>y_obs</th><th scope=col>fitted</th></tr>
-	<tr><th></th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
-</thead>
-<tbody>
-	<tr><th scope=row>1</th><td>-4.0</td><td>-4</td><td>-0.3820138</td><td>-0.4261378</td><td>-0.5028185</td></tr>
-	<tr><th scope=row>2</th><td>-3.5</td><td>-4</td><td>-0.3706878</td><td>-0.2869985</td><td>-0.4274808</td></tr>
-	<tr><th scope=row>3</th><td>-3.0</td><td>-4</td><td>-0.3525741</td><td>-0.2910417</td><td>-0.3521430</td></tr>
-	<tr><th scope=row>4</th><td>-2.5</td><td>-4</td><td>-0.3241418</td><td>-0.3752198</td><td>-0.2768053</td></tr>
-	<tr><th scope=row>5</th><td>-2.0</td><td>-4</td><td>-0.2807971</td><td>-0.2692938</td><td>-0.2014675</td></tr>
-	<tr><th scope=row>6</th><td>-1.5</td><td>-4</td><td>-0.2175745</td><td>-0.2070880</td><td>-0.1261298</td></tr>
-</tbody>
-</table>
-</div></div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#plot fitted against the observed data</span>
-<span class="nf">ggplot</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span><span class="w"> </span><span class="n">y_obs</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
-<span class="w">    </span><span class="nf">stat_summary</span><span class="p">(</span><span class="n">geom</span><span class="o">=</span><span class="s">&#39;point&#39;</span><span class="p">,</span><span class="n">fun</span><span class="o">=</span><span class="n">mean</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../_images/d011e77675af2853e39e38f860fb8210795bb4c4c99981a551f1e69f8f4d88ec.png" src="../_images/d011e77675af2853e39e38f860fb8210795bb4c4c99981a551f1e69f8f4d88ec.png" />
-</div>
-</div>
-<p>Given your fitted model, you can also easily generate predictions of y given new values of x using the <code class="docutils literal notranslate"><span class="pre">predict</span></code> function:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">new_data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="m">-5</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="o">=</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="c1">#new x-values to give to the model</span>
-<span class="nf">predict</span><span class="p">(</span><span class="n">model_fit</span><span class="p">,</span><span class="w"> </span><span class="n">newdata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">new_data</span><span class="p">)</span><span class="w"> </span><span class="c1">#predict the y value for a given x</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><strong>1:</strong> 0.745373708644577</div></div>
-</div>
-<p>That’s all for now! We’ll dive into some more advanced functions for data manipulation in R in the next tutorial.</p>
+</section>
+<section id="attribution">
+<h2>Attribution<a class="headerlink" href="#attribution" title="Link to this heading">#</a></h2>
 <p><em>Notebook authored by Ven Popov and edited by Krista Bond, Charles Wu, Patience Stevens, Amy Sentis, and Fiona Horner.</em></p>
+<p>Revised investigation: 2026 course revision. Original authorship is retained; examples and explanatory text have been updated.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -938,11 +745,10 @@ document.write(`
 
               
               
-                <footer class="bd-footer-article">
+              
+              
+                <footer class="prev-next-footer d-print-none">
                   
-<div class="footer-article-items footer-article__inner">
-  
-    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
        href="../lectures/data-as-objects-and-architectures.html"
@@ -958,36 +764,33 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Discussion questions</p>
+        <p class="prev-next-title">Discussion: Data as objects and architectures</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
-</div></div>
-  
 </div>
-
                 </footer>
               
             </div>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Tutorial: Data as Objects and Tidy Data</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals:</a></li>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-join-that-runs-but-changes-the-sample">A join that runs but changes the sample</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-to-real-data">Transfer to real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-verify">Interpret and verify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tidy-data">Tidy Data</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#interacting-with-model-objects-in-r">Interacting with model objects in R</a></li>
-</ul>
-
   </nav></div>
 
 </div></div>
@@ -1008,9 +811,10 @@ By Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy
   
   <div class="footer-item">
     
+
   <p class="copyright">
     
-      © Copyright 2023.
+      © Copyright 2026.
       <br/>
     
   </p>
@@ -1034,8 +838,8 @@ By Timothy Verstynen, Venn Popov, Krista Bond, Charles Wu, Patience Stevens, Amy
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

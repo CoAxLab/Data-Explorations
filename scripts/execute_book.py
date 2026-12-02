@@ -1,4 +1,4 @@
-"""Execute worked notebooks in isolated R kernels and a separate review copy."""
+"""Execute worked notebooks in isolated R kernels and an internal working copy."""
 from pathlib import Path
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -13,7 +13,7 @@ from nbclient import NotebookClient
 from check_book import BOOK, ROOT, check
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--output', default='build/review')
+parser.add_argument('--output', default='build/work')
 parser.add_argument('--workers', type=int, default=3)
 args = parser.parse_args()
 out = (ROOT / args.output).resolve()

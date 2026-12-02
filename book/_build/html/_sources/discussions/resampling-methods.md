@@ -1,5 +1,6 @@
-# Discussion questions
+# Discussion: Resampling methods
 
-1. A selling point for adopting a permutation test to evaluate the empirical probability of your null hypothesis is that it does not assume a shape (or, more accurately, a particular distribution) of your test statistic under the null hypothesis. But there is an assumption built into the permutation test that may not be valid in some cases. What is this assumption and how might it not be valid in specific contexts?
-
-2. Permutation tests rely on resampling *without replacement* while bootstrapping relies on resampling *with replacement*. This simple difference in how resampling is done determines whether you are testing against a null distribution or the confidence of a set of estimated effects. Explain why sampling with or without replacement leads to these two different outcomes.
+1. Name the resampling unit, statistic, null, and exchangeability restriction. Distinguish uncertainty in apparent accuracy from uncertainty in held-out performance. Which assumption is most important, and how could you challenge it?
+2. Consider this failure: Resampling trials as if they were independent ignores participant clustering. Arbitrarily permuting one correlated predictor need not implement a valid conditional null. Describe evidence that would detect it and evidence that would not.
+3. A collaborator or AI assistant produces a confident answer to the chapter’s question. What independent check would you perform before accepting it? Explain what remains uncertain even if the check passes.
+4. Keep the validation target fixed and use these uncertainty tools when interpreting indirect associations and study designs. Identify one conclusion from the previous material that remains valid and one that needs an additional condition here.

@@ -1,4 +1,4 @@
-"""Check local navigation, downloads, and images in a rendered review book."""
+"""Check local navigation, downloads, and images in a rendered book."""
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import argparse
