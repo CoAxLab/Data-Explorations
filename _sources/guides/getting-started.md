@@ -16,7 +16,7 @@ To work interactively, use a Jupyter front end installed in the same environment
 4. Read the final `sessionInfo()` output and record the code revision.
 5. Change one prespecified simulation condition and explain what changed.
 
-The notebooks load `book/R/course.R`, whose short functions implement the shared simulation, splits, metrics, and scaling. A row in the lexical simulation is a participant–item trial. `rt` is in milliseconds, `correct` is binary, and `frequency` is an artificial log-frequency-like scale. These synthetic values are not human-subject results.
+The notebooks include a collapsible setup cell containing the shared simulation, splits, metrics, and scaling functions maintained in `book/R/course.R`. Run that cell first; no separate helper file is needed when opening a notebook in Colab. A row in the lexical simulation is a participant–item trial. `rt` is in milliseconds, `correct` is binary, and `frequency` is an artificial log-frequency-like scale. These synthetic values are not human-subject results.
 
 ## Optional foundations
 
@@ -35,3 +35,9 @@ For Git authentication, follow the current [GitHub authentication documentation]
 ## Reading references
 
 Use the [second edition of R for Data Science](https://r4ds.hadley.nz/) for current tidyverse practice and the [official ISL site](https://www.statlearning.com/) for the R second edition and optional Python companion. The [renv documentation](https://pkgs.rstudio.com/renv/articles/renv.html) explains recording and restoring R dependencies.
+
+## Opening a notebook in Google Colab
+
+Use the Google Colab option in the launch menu above a notebook page. Use an R runtime and run all cells from the top, including the collapsed shared-helper cell. The helper functions are included inside each notebook that needs them; there is no repository-relative `source()` call to resolve.
+
+The launch button does not install optional R packages. Follow each lesson's package prerequisites. The lexical and HCP real-data companions also require the documented data files and directory layout; opening a notebook does not transfer those data or grant permission to upload restricted data. Use the synthetic investigations when those files are unavailable.

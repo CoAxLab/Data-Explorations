@@ -573,6 +573,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-foundations">Optional foundations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-control-and-reproduction">Version control and reproduction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-references">Reading references</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-a-notebook-in-google-colab">Opening a notebook in Google Colab</a></li>
 </ul>
             </nav>
         </div>
@@ -601,7 +602,7 @@
 <li><p>Read the final <code class="docutils literal notranslate"><span class="pre">sessionInfo()</span></code> output and record the code revision.</p></li>
 <li><p>Change one prespecified simulation condition and explain what changed.</p></li>
 </ol>
-<p>The notebooks load <code class="docutils literal notranslate"><span class="pre">book/R/course.R</span></code>, whose short functions implement the shared simulation, splits, metrics, and scaling. A row in the lexical simulation is a participant–item trial. <code class="docutils literal notranslate"><span class="pre">rt</span></code> is in milliseconds, <code class="docutils literal notranslate"><span class="pre">correct</span></code> is binary, and <code class="docutils literal notranslate"><span class="pre">frequency</span></code> is an artificial log-frequency-like scale. These synthetic values are not human-subject results.</p>
+<p>The notebooks include a collapsible setup cell containing the shared simulation, splits, metrics, and scaling functions maintained in <code class="docutils literal notranslate"><span class="pre">book/R/course.R</span></code>. Run that cell first; no separate helper file is needed when opening a notebook in Colab. A row in the lexical simulation is a participant–item trial. <code class="docutils literal notranslate"><span class="pre">rt</span></code> is in milliseconds, <code class="docutils literal notranslate"><span class="pre">correct</span></code> is binary, and <code class="docutils literal notranslate"><span class="pre">frequency</span></code> is an artificial log-frequency-like scale. These synthetic values are not human-subject results.</p>
 </section>
 <section id="optional-foundations">
 <h2>Optional foundations<a class="headerlink" href="#optional-foundations" title="Link to this heading">#</a></h2>
@@ -620,6 +621,11 @@
 <section id="reading-references">
 <h2>Reading references<a class="headerlink" href="#reading-references" title="Link to this heading">#</a></h2>
 <p>Use the <a class="reference external" href="https://r4ds.hadley.nz/">second edition of R for Data Science</a> for current tidyverse practice and the <a class="reference external" href="https://www.statlearning.com/">official ISL site</a> for the R second edition and optional Python companion. The <a class="reference external" href="https://pkgs.rstudio.com/renv/articles/renv.html">renv documentation</a> explains recording and restoring R dependencies.</p>
+</section>
+<section id="opening-a-notebook-in-google-colab">
+<h2>Opening a notebook in Google Colab<a class="headerlink" href="#opening-a-notebook-in-google-colab" title="Link to this heading">#</a></h2>
+<p>Use the Google Colab option in the launch menu above a notebook page. Use an R runtime and run all cells from the top, including the collapsed shared-helper cell. The helper functions are included inside each notebook that needs them; there is no repository-relative <code class="docutils literal notranslate"><span class="pre">source()</span></code> call to resolve.</p>
+<p>The launch button does not install optional R packages. Follow each lesson’s package prerequisites. The lexical and HCP real-data companions also require the documented data files and directory layout; opening a notebook does not transfer those data or grant permission to upload restricted data. Use the synthetic investigations when those files are unavailable.</p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -696,6 +702,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-foundations">Optional foundations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-control-and-reproduction">Version control and reproduction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-references">Reading references</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-a-notebook-in-google-colab">Opening a notebook in Google Colab</a></li>
 </ul>
   </nav></div>
 
