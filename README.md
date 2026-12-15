@@ -26,6 +26,18 @@ make build
 
 A failed render leaves the previous successful site intact. A successful render replaces the generated output completely so removed pages and outdated notebook downloads cannot linger. `WORK_DIR` can override the internal execution-cache location; it does not change the public output path. Use `make build` for the full workflow: running Jupyter Book directly on the unexecuted source notebooks skips the notebook-execution step.
 
+## Publish to GitHub Pages
+
+`make build` updates local files only. To build, validate, and publish the revised site to the existing `origin/gh-pages` branch, run:
+
+```sh
+make publish
+```
+
+This fetches the current `gh-pages` branch before invoking `ghp-import -n -p book/_build/html` with the project Python environment. The new publication commit is based on the fetched history so earlier deployments are preserved. It creates a documentation commit and pushes the Pages branch. It does not commit or push your source changes on `main`. The public URL is https://coaxlab.github.io/Data-Explorations/intro.html; it changes only after deployment completes. If your project environment predates this publishing target, reinstall `requirements-build.lock.txt` first.
+
+The original build recipe also published automatically. The current workflow names the publishing action explicitly; running `make build` alone will not update the public site. A rejected push is reported rather than force-overwriting remote history.
+
 ## Teaching structure
 
 - 27 chapters, each with a question-led investigation, discussion, and independent exercise.
@@ -44,4 +56,6 @@ The book's R-based lessons do not require NumPy in the Python build environment.
 
 ## Notebook links in the compiled book
 
-The HTML notebook download uses the same local notebook content as the rendered page. Colab and Binder launch buttons are disabled because the revised local sources have not been published to the configured GitHub branch. Enable those buttons only after publishing matching notebooks and their supporting files. For local execution, use notebooks inside `book/notebooks` (or the executed copy in `build/work/book/notebooks`); a standalone downloaded notebook may also need `book/R/course.R` and any referenced data in their relative locations.
+The HTML download and Google Colab button use the same notebook version. During rendering, Colab links target `gh-pages/_sources/...`, which `make publish` uploads with the HTML. They therefore do not depend on source changes having been pushed to `main`. The button is available in the launch menu above notebook pages; Binder remains disabled.
+
+For local execution, use notebooks inside `book/notebooks` (or the executed copy in `build/work/book/notebooks`). A standalone notebook opened in Colab also needs the R runtime, packages, `book/R/course.R`, and any referenced data in their relative locations; the launch link itself does not install these dependencies.

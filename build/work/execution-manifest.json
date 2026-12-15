@@ -14,13 +14,13 @@
     "digest": "e13b1aaa1ae3043dd612d6c19cd3b6da402c65539bd65228cf457eaa6608137f",
     "seconds": 3.24
   },
-  "guides/getting-started.md": {
-    "status": "copied",
-    "digest": "0a8c28f0f35c6c5bc62ab970be75f7288578c7170f4ff35d7d6cd6380ae44b51"
-  },
   "intro.md": {
     "status": "copied",
     "digest": "e1f5ba42f6895eca707685ebc5bd2f4f6646ac4b6b875f963db4bc9da27f5ea9"
+  },
+  "guides/getting-started.md": {
+    "status": "copied",
+    "digest": "0a8c28f0f35c6c5bc62ab970be75f7288578c7170f4ff35d7d6cd6380ae44b51"
   },
   "guides/analysis-workflow.md": {
     "status": "copied",
@@ -96,14 +96,14 @@
     "status": "copied",
     "digest": "172e9e3ba5841277206393a1a7a2f8e45f802589b09b1ffe4bb163cc8e9e9ead"
   },
+  "lectures/models-as-testable-hypotheses.md": {
+    "status": "copied",
+    "digest": "544f1cd4edfda05185896c6267f86f4a594eca16bc8259c5abe7e60d5856f2b7"
+  },
   "notebooks/models-as-testable-hypotheses.ipynb": {
     "status": "passed",
     "digest": "cc909ff6255b6efee8e1a6119de614ccba77b99859224137ad42030bcfdcc311",
     "seconds": 1.59
-  },
-  "lectures/models-as-testable-hypotheses.md": {
-    "status": "copied",
-    "digest": "544f1cd4edfda05185896c6267f86f4a594eca16bc8259c5abe7e60d5856f2b7"
   },
   "discussions/models-as-testable-hypotheses.md": {
     "status": "copied",
@@ -139,23 +139,18 @@
     "status": "copied",
     "digest": "d6d02840d6a9f3cff7ff3b57ed5b90a23d257c336a42888500694843b24cdccd"
   },
-  "notebooks/lexical-data-investigation.ipynb": {
-    "status": "passed",
-    "digest": "7e4a3027f84487b6292052dd1d651c646d048e47360fa60377037875c850cb36",
-    "seconds": 2.87
-  },
   "discussions/techniques-for-data-cleansing.md": {
     "status": "copied",
     "digest": "00ef488bd925db69fc1e27bea48ae040a3b2f877d40d5c8a0cfdd371e361ef45"
+  },
+  "exercises/techniques-for-data-cleansing.ipynb": {
+    "status": "copied",
+    "digest": "1c202828d985c1a80f3fd6134ca1c232a8a234e8b88e4df2b2f5bde6331ffd7b"
   },
   "notebooks/visualization-as-analysis.ipynb": {
     "status": "passed",
     "digest": "e44ade62ac66d22d5abca7e1a8c655e796b051b50adacf52a536547026211f19",
     "seconds": 1.62
-  },
-  "exercises/techniques-for-data-cleansing.ipynb": {
-    "status": "copied",
-    "digest": "1c202828d985c1a80f3fd6134ca1c232a8a234e8b88e4df2b2f5bde6331ffd7b"
   },
   "lectures/visualization-as-analysis.md": {
     "status": "copied",
@@ -165,44 +160,44 @@
     "status": "copied",
     "digest": "7171976a5fbb28be7dbf68d324fe2857e595f4709dadba8b35b81c2c245786d2"
   },
+  "notebooks/lexical-data-investigation.ipynb": {
+    "status": "passed",
+    "digest": "7e4a3027f84487b6292052dd1d651c646d048e47360fa60377037875c850cb36",
+    "seconds": 2.87
+  },
   "notebooks/visualization-through-human-eyes.ipynb": {
     "status": "passed",
     "digest": "ddf48cf649f39105e146b32a9b9915ae0689f2fc0d7cceb22f3ab6777572dd9d",
     "seconds": 1.66
   },
-  "exercises/visualization-as-analysis.ipynb": {
-    "status": "copied",
-    "digest": "7800c50ba32f23b3d316c182d200a2eb21584cfc1ee234f7bd801280a3922c5e"
-  },
   "lectures/visualization-through-human-eyes.md": {
     "status": "copied",
     "digest": "a9fce6edabdb89f71131330503f6be794c59a2c6f1708f9dfd4809397d0f71a2"
+  },
+  "exercises/visualization-as-analysis.ipynb": {
+    "status": "copied",
+    "digest": "7800c50ba32f23b3d316c182d200a2eb21584cfc1ee234f7bd801280a3922c5e"
   },
   "discussions/visualization-through-human-eyes.md": {
     "status": "copied",
     "digest": "27a6fc4a32a98012540277ffe202832e05283703192893f6af2fc12a03f44c00"
   },
-  "exercises/visualization-through-human-eyes.ipynb": {
+  "lectures/statistical-learning-theory.md": {
     "status": "copied",
-    "digest": "612ddab0bd8841be370ba9340953d507af1dda5adf6d8f1a3fa29a1bc2eb9270"
+    "digest": "b1cc1d59c33cf1ce671cd405e1a804c581c88667c3193c62dce0439632765a98"
   },
   "notebooks/statistical-learning-theory.ipynb": {
     "status": "passed",
     "digest": "03b547076e9a11c26806a7dd6cf301aaf9a82c929b4723d7798144c921afe130",
     "seconds": 1.64
   },
-  "lectures/statistical-learning-theory.md": {
+  "exercises/visualization-through-human-eyes.ipynb": {
     "status": "copied",
-    "digest": "b1cc1d59c33cf1ce671cd405e1a804c581c88667c3193c62dce0439632765a98"
+    "digest": "612ddab0bd8841be370ba9340953d507af1dda5adf6d8f1a3fa29a1bc2eb9270"
   },
   "discussions/statistical-learning-theory.md": {
     "status": "copied",
     "digest": "e45a87ddcdb8e6ebd6f700bd88ff7358d444e809e36c6efd4b7c945af86d363d"
-  },
-  "notebooks/linear-models.ipynb": {
-    "status": "passed",
-    "digest": "2d9379e495bca87545856572ec977e265f257fb4c6fa51efc5f68afb03d4120a",
-    "seconds": 1.5
   },
   "lectures/linear-models.md": {
     "status": "copied",
@@ -211,6 +206,15 @@
   "exercises/statistical-learning-theory.ipynb": {
     "status": "copied",
     "digest": "7e455f7a49278811a548840b8bbd3487bf6f46380a82dc5996882459ba912402"
+  },
+  "notebooks/linear-models.ipynb": {
+    "status": "passed",
+    "digest": "2d9379e495bca87545856572ec977e265f257fb4c6fa51efc5f68afb03d4120a",
+    "seconds": 1.5
+  },
+  "lectures/the-ordinary-least-squares-solution.md": {
+    "status": "copied",
+    "digest": "69c47abd52df5b393dfad1c13e5672420b50474a55b5a7ceccbcf9c4fe3a8c8e"
   },
   "discussions/linear-models.md": {
     "status": "copied",
@@ -225,21 +229,17 @@
     "digest": "a5f763a6117485ac43ba3ca99ef4eeb6acd8e8c0a19899da4603dea767b970e6",
     "seconds": 1.41
   },
-  "lectures/the-ordinary-least-squares-solution.md": {
-    "status": "copied",
-    "digest": "69c47abd52df5b393dfad1c13e5672420b50474a55b5a7ceccbcf9c4fe3a8c8e"
-  },
   "discussions/the-ordinary-least-squares-solution.md": {
     "status": "copied",
     "digest": "44586384c23b5bfb808d6ad42da4c8e5596752dabdf129ffb9ff006d75f6c336"
   },
-  "lectures/limits-of-linear-regression.md": {
-    "status": "copied",
-    "digest": "2ebd4f039e2b3d02505e27bc2bb103b2761b6781f8d1caf270a9904c6b609b9f"
-  },
   "exercises/the-ordinary-least-squares-solution.ipynb": {
     "status": "copied",
     "digest": "fae0689f01e66be6b8c156779ad15fe56c8998c8778910e701f962ce0bf791a5"
+  },
+  "lectures/limits-of-linear-regression.md": {
+    "status": "copied",
+    "digest": "2ebd4f039e2b3d02505e27bc2bb103b2761b6781f8d1caf270a9904c6b609b9f"
   },
   "notebooks/limits-of-linear-regression.ipynb": {
     "status": "passed",
@@ -250,18 +250,18 @@
     "status": "copied",
     "digest": "7b29020d7e9a76a413c60595df408434e7c4f964ecbf9abdee79c30cfad7f6c3"
   },
-  "exercises/limits-of-linear-regression.ipynb": {
-    "status": "copied",
-    "digest": "fa06e7204021e8a72b6b39dc9983eeaddb8ece73e61038bf80b95d5d505bfb99"
+  "notebooks/classifiers.ipynb": {
+    "status": "passed",
+    "digest": "e0671ca14c678b2a12898622202b356ee042d6b3cbb8b9576854d1d3769f45f2",
+    "seconds": 1.48
   },
   "lectures/classifiers.md": {
     "status": "copied",
     "digest": "dba3b8a715a445436456e047b074590f76d03f98b474f7eb009417eca5263f9d"
   },
-  "notebooks/classifiers.ipynb": {
-    "status": "passed",
-    "digest": "e0671ca14c678b2a12898622202b356ee042d6b3cbb8b9576854d1d3769f45f2",
-    "seconds": 1.48
+  "exercises/limits-of-linear-regression.ipynb": {
+    "status": "copied",
+    "digest": "fa06e7204021e8a72b6b39dc9983eeaddb8ece73e61038bf80b95d5d505bfb99"
   },
   "discussions/classifiers.md": {
     "status": "copied",
@@ -272,38 +272,30 @@
     "digest": "10ace0d0f5baa50a32a044171dafa5d831348863cf06fa6f312a7b16a56510cc",
     "seconds": 2.06
   },
-  "lectures/mixed-effects-models.md": {
-    "status": "copied",
-    "digest": "33c9fbc4951bc1d1f5da326d04d118538110bbbd7126009bce6c60d4284d1115"
-  },
   "exercises/classifiers.ipynb": {
     "status": "copied",
     "digest": "7b1efb242386006a1a0e34bb7ce434a6ed1a7262299974e80eb580984fd69c5b"
   },
-  "exercises/mixed-effects-models.ipynb": {
+  "lectures/mixed-effects-models.md": {
     "status": "copied",
-    "digest": "ab6c96e13086786ebd6ad9aefc1b40985d4d6f673a3be67420f1d235efb11f8d"
+    "digest": "33c9fbc4951bc1d1f5da326d04d118538110bbbd7126009bce6c60d4284d1115"
   },
   "discussions/mixed-effects-models.md": {
     "status": "copied",
     "digest": "f5b29ed7099b06dde9dee7cfbbbaed4f5b5b50b4cedff4018173090d19066ae9"
-  },
-  "lectures/the-beauty-of-knn.md": {
-    "status": "copied",
-    "digest": "4e0bb948fa6187496f755fbaa2b3eb6242e9e7680589f7b5c03707ce2bd65e5d"
   },
   "notebooks/the-beauty-of-knn.ipynb": {
     "status": "passed",
     "digest": "1c560001c5fc78f4fe410a0a5b1ab2683cb023e3277539745ac66e8976dce47e",
     "seconds": 1.3
   },
-  "discussions/the-beauty-of-knn.md": {
+  "lectures/the-beauty-of-knn.md": {
     "status": "copied",
-    "digest": "84ab10e8dd97659254c1c104af0db9b46c05dfd3cdaba8ba29ea4077ee192814"
+    "digest": "4e0bb948fa6187496f755fbaa2b3eb6242e9e7680589f7b5c03707ce2bd65e5d"
   },
-  "lectures/cross-validation.md": {
+  "exercises/mixed-effects-models.ipynb": {
     "status": "copied",
-    "digest": "6ac0794e1e22d11da2ce85ac1b99caeb435aeb9ddb41ef3ad7bd4b0c2bb21590"
+    "digest": "ab6c96e13086786ebd6ad9aefc1b40985d4d6f673a3be67420f1d235efb11f8d"
   },
   "exercises/the-beauty-of-knn.ipynb": {
     "status": "copied",
@@ -318,6 +310,18 @@
     "status": "copied",
     "digest": "22775f1979782316d6022b688e2c94ed0dea9791ae6f93a830fb80fa0ce267f7"
   },
+  "discussions/the-beauty-of-knn.md": {
+    "status": "copied",
+    "digest": "84ab10e8dd97659254c1c104af0db9b46c05dfd3cdaba8ba29ea4077ee192814"
+  },
+  "lectures/resampling-methods.md": {
+    "status": "copied",
+    "digest": "01e335ed83a28a9964718e73fea59e5d810af6f4b31b6fa9870731529d79ac32"
+  },
+  "lectures/cross-validation.md": {
+    "status": "copied",
+    "digest": "6ac0794e1e22d11da2ce85ac1b99caeb435aeb9ddb41ef3ad7bd4b0c2bb21590"
+  },
   "notebooks/resampling-methods.ipynb": {
     "status": "passed",
     "digest": "9a857ed76e0854448e052d1a64820c55697e48c068e3619721148d5b9eaba15f",
@@ -327,17 +331,9 @@
     "status": "copied",
     "digest": "c3a0bb313cbc6c2b33f443813275fdf86250a936999bb8b09f3e084f22d3c061"
   },
-  "lectures/resampling-methods.md": {
-    "status": "copied",
-    "digest": "01e335ed83a28a9964718e73fea59e5d810af6f4b31b6fa9870731529d79ac32"
-  },
   "discussions/resampling-methods.md": {
     "status": "copied",
     "digest": "e8e50d88d42b2abf57023977873601d269e57dfdae4a61e961251afa5744bbff"
-  },
-  "lectures/mediation-and-moderation.md": {
-    "status": "copied",
-    "digest": "7ba6f42d37e17ee8d1b53b3a7d13c3c3223db3ffd5af59edd64478f4c58b4b19"
   },
   "exercises/resampling-methods.ipynb": {
     "status": "copied",
@@ -348,48 +344,47 @@
     "digest": "31526f765ef3659ee41dd4c0ae1202361217f01ad1a2ec3ee2e7971db4de98a2",
     "seconds": 8.53
   },
-  "discussions/mediation-and-moderation.md": {
-    "status": "copied",
-    "digest": "cf2bf08307aa2f3f0f518c33ec5baca2a5d51eb7f332dc1cc033693106461e4b"
-  },
   "exercises/mediation-and-moderation.ipynb": {
     "status": "copied",
     "digest": "c4bb2dcc4882bb7c6c2dc7bfab7bff484eb3d0fce8abe54bc84c1307ce371618"
   },
-  "lectures/power-analysis-via-simulations.md": {
+  "lectures/mediation-and-moderation.md": {
     "status": "copied",
-    "digest": "384832286e9758a57c5f7c55a9d01ccfafce2ae5e9d29d281f9d2dbdf28721a2"
+    "digest": "7ba6f42d37e17ee8d1b53b3a7d13c3c3223db3ffd5af59edd64478f4c58b4b19"
   },
   "notebooks/power-analysis-via-simulations.ipynb": {
     "status": "passed",
     "digest": "38e908bdb1d133cf6b5c820a1c4203db8efbad0bb2d4fad04260ea0c839f75e1",
     "seconds": 8.48
   },
+  "discussions/mediation-and-moderation.md": {
+    "status": "copied",
+    "digest": "cf2bf08307aa2f3f0f518c33ec5baca2a5d51eb7f332dc1cc033693106461e4b"
+  },
   "discussions/power-analysis-via-simulations.md": {
     "status": "copied",
     "digest": "3aed197e95735449e5b3b9b3dfc436fdef6d6550f22bd26b777d5bc89d47506c"
+  },
+  "exercises/power-analysis-via-simulations.ipynb": {
+    "status": "copied",
+    "digest": "adcaf11ad92bb0c1b4b250f705792af737f37cb21c5c4a9a4086ce2fb67cd33e"
+  },
+  "lectures/power-analysis-via-simulations.md": {
+    "status": "copied",
+    "digest": "384832286e9758a57c5f7c55a9d01ccfafce2ae5e9d29d281f9d2dbdf28721a2"
   },
   "notebooks/selecting-the-best-model.ipynb": {
     "status": "passed",
     "digest": "4ba43429bbb8fc5564dfcb94f79d04fd447955ff6a0a3acd0feca5dd44ca5817",
     "seconds": 1.82
   },
-  "exercises/power-analysis-via-simulations.ipynb": {
-    "status": "copied",
-    "digest": "adcaf11ad92bb0c1b4b250f705792af737f37cb21c5c4a9a4086ce2fb67cd33e"
-  },
-  "lectures/selecting-the-best-model.md": {
-    "status": "copied",
-    "digest": "8756e325db85c66a6453a2bbc3d41e2108f34643f6b9ae0adc0be961fbe1ec27"
-  },
   "discussions/selecting-the-best-model.md": {
     "status": "copied",
     "digest": "f2fe5691eb86c0db35fe00a3ed636ce75694b46e7a22cf0e2925403303d84a7d"
   },
-  "notebooks/regularized-regression.ipynb": {
-    "status": "passed",
-    "digest": "e112632da0f6e40826e6b1c318e5b89955d396c3d9669588ed77828aa31a9bf5",
-    "seconds": 2.28
+  "lectures/selecting-the-best-model.md": {
+    "status": "copied",
+    "digest": "8756e325db85c66a6453a2bbc3d41e2108f34643f6b9ae0adc0be961fbe1ec27"
   },
   "exercises/selecting-the-best-model.ipynb": {
     "status": "copied",
@@ -399,22 +394,27 @@
     "status": "copied",
     "digest": "03cb34c9966d78f473aedcdacb5919826aa87e22b856ed080a7d624f42ffabd9"
   },
-  "discussions/regularized-regression.md": {
-    "status": "copied",
-    "digest": "824a1f7529b9ea925afacd8a6d97c4928e007accb7b4f1f91c426f0176e729d8"
-  },
-  "lectures/principal-component-methods.md": {
-    "status": "copied",
-    "digest": "ca4840ede8e6ceac6f25cfa6a4ddfe0ff69aa546cd16319a57a0172a99c4d917"
+  "notebooks/regularized-regression.ipynb": {
+    "status": "passed",
+    "digest": "e112632da0f6e40826e6b1c318e5b89955d396c3d9669588ed77828aa31a9bf5",
+    "seconds": 2.28
   },
   "exercises/regularized-regression.ipynb": {
     "status": "copied",
     "digest": "8aa8eb45da942967cd7fc4ca8e4bc39cd82034c645d402eb665ba392eae22633"
   },
+  "lectures/principal-component-methods.md": {
+    "status": "copied",
+    "digest": "ca4840ede8e6ceac6f25cfa6a4ddfe0ff69aa546cd16319a57a0172a99c4d917"
+  },
   "notebooks/principal-component-methods.ipynb": {
     "status": "passed",
     "digest": "b4d19e0ee21c467d0ffa3e52cfb80b2bb66cb469d2d896e601a3bdffc7715a32",
     "seconds": 1.25
+  },
+  "discussions/regularized-regression.md": {
+    "status": "copied",
+    "digest": "824a1f7529b9ea925afacd8a6d97c4928e007accb7b4f1f91c426f0176e729d8"
   },
   "discussions/principal-component-methods.md": {
     "status": "copied",
@@ -433,64 +433,64 @@
     "status": "copied",
     "digest": "4ae5b94d5c55a80cac75bb813c90d30a6a9fdc40d401729299442728aeea8986"
   },
-  "exercises/reconsidering-the-p-value.ipynb": {
-    "status": "copied",
-    "digest": "462455dd98e56881c9d26aa50fea70104efc91a74bfd05f5840898360d29e76d"
-  },
   "lectures/bayes-factor-accepting-the-null.md": {
     "status": "copied",
     "digest": "df774177f4553da05354543fdc0d2e4b24bc4910f2d13016014b34237ffe7df9"
   },
-  "discussions/reconsidering-the-p-value.md": {
+  "exercises/reconsidering-the-p-value.ipynb": {
     "status": "copied",
-    "digest": "05712985bb34e81f532e31956998b7a4cc7142db3a37b2523940e375817037ee"
+    "digest": "462455dd98e56881c9d26aa50fea70104efc91a74bfd05f5840898360d29e76d"
   },
   "notebooks/bayes-factor-accepting-the-null.ipynb": {
     "status": "passed",
     "digest": "ceb1cba92b525e74ebd74ee0175fc8fbf47019dc632c1efc1b6111400f11af57",
     "seconds": 1.2
   },
-  "exercises/bayes-factor-accepting-the-null.ipynb": {
+  "discussions/reconsidering-the-p-value.md": {
     "status": "copied",
-    "digest": "056a34ba8b3b875987ecdb810bf1606480f6ff62a7b719db2e6c049f49b42b9c"
+    "digest": "05712985bb34e81f532e31956998b7a4cc7142db3a37b2523940e375817037ee"
   },
   "discussions/bayes-factor-accepting-the-null.md": {
     "status": "copied",
     "digest": "e18467c6f7640f4cc91574ff0f544f522847bae57d4bad4d438d6275399da659"
-  },
-  "lectures/errors-and-inferences.md": {
-    "status": "copied",
-    "digest": "3165f40ea58a4ee8cd496b3564146354c63440ea2e36f448a28c5c8496f16177"
   },
   "notebooks/errors-and-inferences.ipynb": {
     "status": "passed",
     "digest": "7f52c9c7df1a55d41f2fd3f189dd5c8fb8c8c9f7b42b57a66ef9b89ade1eff8c",
     "seconds": 1.34
   },
-  "discussions/errors-and-inferences.md": {
+  "exercises/bayes-factor-accepting-the-null.ipynb": {
     "status": "copied",
-    "digest": "ef493399b0ec9f0adcdc19d2e3ada29e79cccd51ce842c07968be27d308abc91"
+    "digest": "056a34ba8b3b875987ecdb810bf1606480f6ff62a7b719db2e6c049f49b42b9c"
+  },
+  "lectures/errors-and-inferences.md": {
+    "status": "copied",
+    "digest": "3165f40ea58a4ee8cd496b3564146354c63440ea2e36f448a28c5c8496f16177"
+  },
+  "exercises/errors-and-inferences.ipynb": {
+    "status": "copied",
+    "digest": "bf00d95d64f5dc1a4851306eec6c2cae58122239666177b6c82e9c6dbdd6ea7c"
   },
   "notebooks/telling-your-data-story.ipynb": {
     "status": "passed",
     "digest": "5c891a3f403a65dc7f7298bf720327a2866a18f73fcf9870bb1562b5d44eee68",
     "seconds": 1.46
   },
-  "exercises/errors-and-inferences.ipynb": {
+  "discussions/errors-and-inferences.md": {
     "status": "copied",
-    "digest": "bf00d95d64f5dc1a4851306eec6c2cae58122239666177b6c82e9c6dbdd6ea7c"
+    "digest": "ef493399b0ec9f0adcdc19d2e3ada29e79cccd51ce842c07968be27d308abc91"
   },
   "lectures/telling-your-data-story.md": {
     "status": "copied",
     "digest": "9099f9d76451cd81d1d20ab94cbfa88d31330df51f425a5294841b760f360a1e"
   },
-  "discussions/telling-your-data-story.md": {
-    "status": "copied",
-    "digest": "61329d1aefe89903fc703dde4907690e26b862c96189e22aeaccf85060c7e56d"
-  },
   "exercises/telling-your-data-story.ipynb": {
     "status": "copied",
     "digest": "10595415fbb22eaeed2458631dd36080ae6b8e781ca1bec4b5d98f5c233c7402"
+  },
+  "discussions/telling-your-data-story.md": {
+    "status": "copied",
+    "digest": "61329d1aefe89903fc703dde4907690e26b862c96189e22aeaccf85060c7e56d"
   },
   "lectures/theories-as-social-constructs.md": {
     "status": "copied",

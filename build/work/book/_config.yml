@@ -22,10 +22,9 @@ repository:
   branch                    : main
 
 only_build_toc_files        : true
-# Remote launch buttons are disabled until this revision is published.
-# Otherwise they open GitHub main rather than the notebooks rendered here.
+# Colab links are aligned with published notebook downloads by render_book.py.
 launch_buttons:
-  colab_url: ""
+  colab_url: "https://colab.research.google.com"
   binderhub_url: ""
 
 exclude_patterns:
